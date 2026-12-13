@@ -1,3 +1,7 @@
+/* MATH 2534 final study guide: progress, navigation, filters, mock final, truth tables. */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
 /* ---------- math rendering ---------- */
 function renderMath(root) {
   if (!window.renderMathInElement) return;
@@ -13,20 +17,18 @@ function renderMath(root) {
   });
 }
 
-/* ---------- "I can do this" checkboxes ---------- */
+/* ---------- storage ---------- */
 const STORE = "dm-final-progress-v1";
-function loadProgress() {
-  try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; }
-}
-function saveProgress(p) {
-  try { localStorage.setItem(STORE, JSON.stringify(p)); } catch {}
-}
+const PREFS = "dm-final-prefs-v1";
+function load(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } }
+function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+
+/* ---------- "I can do this cold" ---------- */
+const chapterProblems = () => $$(".chapter .problem[id]");
 function setupProgress() {
-  const progress = loadProgress();
-  const problems = document.querySelectorAll(".problem[id]");
-  problems.forEach((el) => {
-    const title = el.querySelector(".ptitle");
-    if (!title) return;
+  const progress = load(STORE);
+  chapterProblems().forEach((el) => {
+    const row = $(".reveal", el);
     const label = document.createElement("label");
     label.className = "gotit";
     const box = document.createElement("input");
@@ -34,53 +36,266 @@ function setupProgress() {
     box.checked = !!progress[el.id];
     el.classList.toggle("done", box.checked);
     box.addEventListener("change", () => {
-      const p = loadProgress();
+      const p = load(STORE);
       if (box.checked) p[el.id] = 1; else delete p[el.id];
-      saveProgress(p);
+      save(STORE, p);
       el.classList.toggle("done", box.checked);
-      updateBars();
+      updateCounts();
     });
     label.append(box, document.createTextNode("I can do this cold"));
-    title.append(label);
+    row.append(label);
   });
-  updateBars();
+  updateCounts();
 }
-function updateBars() {
-  const p = loadProgress();
-  document.querySelectorAll("[data-progress]").forEach((bar) => {
-    const scope = bar.getAttribute("data-progress");
-    const items = scope === "all"
-      ? document.querySelectorAll(".problem[id]")
-      : document.querySelectorAll(`#${scope} .problem[id]`);
-    const done = [...items].filter((el) => p[el.id]).length;
-    const pct = items.length ? Math.round((100 * done) / items.length) : 0;
-    const fill = bar.querySelector(".progress > div");
-    if (fill) fill.style.width = pct + "%";
-    const text = bar.querySelector(".ptext");
-    if (text) text.textContent = `${done} of ${items.length} problems marked "can do cold"`;
+function updateCounts() {
+  const p = load(STORE);
+  const all = chapterProblems();
+  const inCh = (ch) => all.filter((el) => el.dataset.ch === String(ch));
+  const done = (list) => list.filter((el) => p[el.id]).length;
+  $$("[data-progress]").forEach((bar) => {
+    const scope = bar.dataset.progress;
+    const items = scope === "all" ? all : inCh(scope.replace("ch", ""));
+    const d = done(items);
+    const pct = items.length ? Math.round((100 * d) / items.length) : 0;
+    $(".progress > div", bar).style.width = pct + "%";
+    $(".ptext", bar).textContent = scope === "all"
+      ? `${d} of ${items.length} problems checked off`
+      : `${d} of ${items.length} checked off`;
+  });
+  $$("[data-count]").forEach((el) => {
+    const items = inCh(el.dataset.count);
+    el.textContent = `${done(items)}/${items.length}`;
+    el.setAttribute("aria-label", `${done(items)} of ${items.length} problems checked off`);
+  });
+  $$("[data-total]").forEach((el) => { el.textContent = inCh(el.dataset.total).length; });
+}
+
+/* ---------- hide checked-off problems ---------- */
+function setupHideDone() {
+  const box = $("#hide-done");
+  const prefs = load(PREFS);
+  box.checked = !!prefs.hideDone;
+  document.body.classList.toggle("hide-done", box.checked);
+  box.addEventListener("change", () => {
+    const pr = load(PREFS); pr.hideDone = box.checked; save(PREFS, pr);
+    document.body.classList.toggle("hide-done", box.checked);
   });
 }
 
-/* ---------- nav highlight + mobile menu ---------- */
+/* ---------- source filters in each practice list ---------- */
+const KIND_LABEL = { cw: "Practice final", mock: "Mock Test 2", ps: "Problem sets", new: "New" };
+function setupFilters() {
+  $$(".pf-bar").forEach((bar) => {
+    const list = $$(".problem", bar.parentElement);
+    const kinds = Object.keys(KIND_LABEL).filter((k) => list.some((el) => el.dataset.src === k));
+    const make = (kind, text) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.kind = kind;
+      b.setAttribute("aria-pressed", kind === "all" ? "true" : "false");
+      const n = kind === "all" ? list.length : list.filter((el) => el.dataset.src === kind).length;
+      b.innerHTML = `${text} <span class="chip-n">${n}</span>`;
+      b.addEventListener("click", () => applyFilter(bar, kind));
+      return b;
+    };
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Show problems from");
+    bar.append(make("all", "All"), ...kinds.map((k) => make(k, KIND_LABEL[k])));
+  });
+}
+function applyFilter(bar, kind) {
+  $$(".chip", bar).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
+  $$(".problem", bar.parentElement).forEach((el) => {
+    el.classList.toggle("filtered-out", kind !== "all" && el.dataset.src !== kind);
+  });
+}
+// Make sure a linked problem is visible even if a filter or "hide checked off" would hide it.
+function revealTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  if (!el || !el.classList.contains("problem")) return;
+  if (el.classList.contains("filtered-out")) {
+    const bar = $(".pf-bar", el.closest(".practice"));
+    if (bar) applyFilter(bar, "all");
+  }
+  $$(".problem.force-show").forEach((p) => p.classList.remove("force-show"));
+  el.classList.add("force-show");
+  requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+}
+
+/* ---------- hint / solution labels ---------- */
+function setupReveals(root = document) {
+  $$("details.hint, details.solution", root).forEach((d) => {
+    const s = $("summary", d);
+    const closed = d.classList.contains("hint") ? "Hint" : "Show solution";
+    const open = d.classList.contains("hint") ? "Hide hint" : "Hide solution";
+    const sync = () => { s.textContent = d.open ? open : closed; };
+    d.addEventListener("toggle", sync);
+    sync();
+  });
+}
+
+/* ---------- definition cards ---------- */
+function setupCards() {
+  $$("[data-cards]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const open = b.dataset.cards === "open";
+      $$("#defs details.card").forEach((d) => { d.open = open; });
+    })
+  );
+}
+
+/* ---------- navigation ---------- */
 function setupNav() {
-  const links = [...document.querySelectorAll(".sidebar nav a")];
-  const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-  const sections = [...document.querySelectorAll("main section[id]")];
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        links.forEach((a) => a.classList.remove("active"));
-        const a = map.get(e.target.id);
-        if (a) a.classList.add("active");
-      }
-    });
-  }, { rootMargin: "-20% 0px -70% 0px" });
-  sections.forEach((s) => obs.observe(s));
+  const side = $(".sidebar");
+  const btn = $(".menu-btn");
+  const scrim = $(".scrim");
+  const links = $$(".sidebar nav a[href^='#']");
+  const targets = links
+    .map((a) => ({ a, el: document.getElementById(a.getAttribute("href").slice(1)) }))
+    .filter((t) => t.el);
 
-  const btn = document.querySelector(".menu-btn");
-  const side = document.querySelector(".sidebar");
-  if (btn) btn.addEventListener("click", () => side.classList.toggle("open"));
-  links.forEach((a) => a.addEventListener("click", () => side.classList.remove("open")));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.25;
+    let current = targets[0];
+    for (const t of targets) if (t.el.getBoundingClientRect().top <= line) current = t;
+    // prefer the deepest section that contains the reading line
+    links.forEach((a) => a.classList.remove("active"));
+    $$(".navchap").forEach((c) => c.classList.remove("open", "current"));
+    if (!current) return;
+    current.a.classList.add("active");
+    const chap = current.a.closest(".navchap");
+    if (chap) chap.classList.add("open", "current");
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+
+  const setOpen = (open) => {
+    side.classList.toggle("open", open);
+    scrim.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
+  };
+  btn.addEventListener("click", () => setOpen(!side.classList.contains("open")));
+  scrim.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && side.classList.contains("open")) { setOpen(false); btn.focus(); }
+  });
+  links.forEach((a) => a.addEventListener("click", () => setOpen(false)));
+}
+
+/* ---------- countdown to the exam ---------- */
+const EXAM = new Date("2026-12-15T07:45:00-05:00");
+function setupCountdown() {
+  const tick = () => {
+    const ms = EXAM - Date.now();
+    const long = $("[data-countdown-long]");
+    const side = $("[data-countdown]");
+    const short = $("[data-countdown-short]");
+    if (ms <= 0) {
+      if (long) long.textContent = "Exam day. Good luck.";
+      if (side) side.textContent = "Tue Dec 15, 7:45 AM, USLB 110";
+      if (short) short.textContent = "";
+      return;
+    }
+    const h = Math.floor(ms / 3.6e6);
+    const d = Math.floor(h / 24), hr = h % 24, min = Math.floor((ms % 3.6e6) / 6e4);
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    const span = d > 0 ? `${plural(d, "day")}, ${plural(hr, "hour")}` : h > 0 ? `${plural(hr, "hour")}, ${plural(min, "minute")}` : plural(min, "minute");
+    if (long) long.innerHTML = `<strong>${span}</strong> to go`;
+    if (side) side.textContent = `Final in ${span} · Tue Dec 15, 7:45 AM, USLB 110`;
+    if (short) short.textContent = d > 0 ? `Final in ${d}d ${hr}h` : `Final in ${hr}h ${min}m`;
+  };
+  tick();
+  setInterval(tick, 30000);
+}
+
+/* ---------- timed mock final ---------- */
+const MOCK_MIX = { 10: { 6: 3, 7: 3, 4: 2, 5: 2 }, 5: { 6: 2, 7: 1, 4: 1, 5: 1 } };
+const CH_NAME = { 4: "Number theory and proof", 5: "Sequences and induction", 6: "Set theory", 7: "Functions" };
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function setupMock() {
+  const sec = $("#mock");
+  if (!sec) return;
+  const list = $(".mock-list", sec);
+  const bar = $(".mock-bar", sec);
+  const timeEl = $(".mock-time", sec);
+  const pauseBtn = $("#mock-pause");
+  let left = 0, total = 0, timer = null, paused = false;
+
+  const fmt = (s) => {
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    return `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`;
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const run = () => {
+    stop();
+    timer = setInterval(() => {
+      if (paused) return;
+      left = Math.max(0, left - 1);
+      timeEl.textContent = fmt(left);
+      if (left === 0) { stop(); timeEl.textContent = "Time is up"; sec.classList.add("time-up"); }
+    }, 1000);
+  };
+
+  $("#mock-build").addEventListener("click", () => {
+    const n = Number($("input[name=mock-len]:checked", sec).value);
+    const fresh = $("#mock-fresh").checked;
+    const progress = load(STORE);
+    const picked = [];
+    Object.entries(MOCK_MIX[n]).forEach(([ch, count]) => {
+      // Problem-set entries are short summaries, so the mock final draws from full exam-style statements only.
+      let pool = shuffle(chapterProblems().filter((el) => el.dataset.ch === ch && el.dataset.src !== "ps"));
+      if (fresh) pool = [...pool.filter((el) => !progress[el.id]), ...pool.filter((el) => progress[el.id])];
+      picked.push(...pool.slice(0, count));
+    });
+    list.innerHTML = "";
+    picked.forEach((el, i) => {
+      const li = document.createElement("li");
+      li.className = "mock-item";
+      const title = $(".ptitle h4", el).innerHTML;
+      li.innerHTML = `
+        <div class="mock-head"><h4>Question ${i + 1}</h4><span class="src">Chapter ${el.dataset.ch} · ${CH_NAME[el.dataset.ch]}</span></div>
+        <div class="stmt">${$(".stmt", el).innerHTML}</div>
+        <div class="mock-after">
+          <details class="solution"><summary>Show solution</summary><div class="sol">${$(".sol", el).innerHTML}</div></details>
+          <a class="mock-src" href="#${el.id}">${title} · open in chapter ${el.dataset.ch}</a>
+        </div>`;
+      list.append(li);
+    });
+    setupReveals(list);
+    total = left = n * 12 * 60;
+    paused = false;
+    pauseBtn.textContent = "Pause";
+    timeEl.textContent = fmt(left);
+    sec.classList.remove("finished", "time-up");
+    sec.classList.add("running");
+    bar.hidden = false;
+    run();
+    list.scrollIntoView({ block: "start" });
+  });
+
+  pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    pauseBtn.textContent = paused ? "Resume" : "Pause";
+    sec.classList.toggle("paused", paused);
+  });
+  $("#mock-finish").addEventListener("click", () => {
+    stop();
+    const used = total - left;
+    sec.classList.remove("running", "paused");
+    sec.classList.add("finished");
+    timeEl.textContent = `Finished in ${fmt(used)}`;
+    list.scrollIntoView({ block: "start" });
+  });
 }
 
 /* ---------- truth table tool ---------- */
@@ -228,21 +443,19 @@ function setupTool() {
   );
 }
 
-/* ---------- "Show solution" / "Hide solution" ---------- */
-function setupSolutions() {
-  document.querySelectorAll(".problem details").forEach((d) => {
-    const s = d.querySelector("summary");
-    if (!s) return;
-    d.addEventListener("toggle", () => {
-      s.textContent = d.open ? "Hide solution" : "Show solution";
-    });
-  });
-}
 
+/* ---------- start ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  setupSolutions();
-  renderMath(document.body);
+  renderMath();
   setupProgress();
+  setupHideDone();
+  setupFilters();
+  setupReveals();
+  setupCards();
   setupNav();
+  setupCountdown();
+  setupMock();
   setupTool();
+  window.addEventListener("hashchange", revealTarget);
+  if (location.hash) revealTarget();
 });
