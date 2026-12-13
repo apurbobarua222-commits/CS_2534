@@ -7,12 +7,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
 <body>
 
-<button class="menu-btn" type="button">☰ Topics</button>
+<button class="menu-btn" type="button">Contents</button>
 
 <aside class="sidebar">
   <div class="brand">MATH 2534 · Discrete Math</div>
@@ -27,8 +30,8 @@
     <a href="#methods">4 · Proof methods</a>
     <a href="#numthy">5 · Number theory toolkit</a>
     <a href="#induction">6 · Induction</a>
-    <a href="#sets">7 · Sets <span class="tag hot">final</span></a>
-    <a href="#functions">8 · Functions <span class="tag hot">final</span></a>
+    <a href="#sets">7 · Sets <span class="star">*</span></a>
+    <a href="#functions">8 · Functions <span class="star">*</span></a>
     <div class="group">Practice it</div>
     <a href="#pf">Practice final (CW 1 + 2)</a>
     <a href="#extra">More final-style problems</a>
@@ -40,6 +43,7 @@
     <a href="#mistakes">Mistakes that cost points</a>
     <a href="#tt">Truth table checker</a>
   </nav>
+  <div class="key"><span style="color:var(--accent)">*</span> Most of the final</div>
   <div class="progress-mini" data-progress="all">
     <div class="progress"><div></div></div>
     <span class="ptext"></span>
@@ -62,14 +66,14 @@
 <p>Here is every problem on Classwork 1 and 2, sorted by topic. Plan for the real final to have this same mix.</p>
 <div class="table-wrap">
 <table class="left">
-<tr><th>Topic</th><th>Practice-final problems</th><th>How much</th></tr>
-<tr><td>Set definitions + subset/equality proofs</td><td>CW1 #1, #2, #3, #4, #5, #11</td><td><span class="tag hot">heavy</span></td></tr>
-<tr><td>Cartesian products, power sets, indexed sets</td><td>CW1 #12; CW2 #1, #2, #3, #4</td><td><span class="tag hot">heavy</span></td></tr>
-<tr><td>Functions: definitions, bijections, inverses, composition</td><td>CW1 #6, #7, #8, #9; CW2 #6, #7</td><td><span class="tag hot">heavy</span></td></tr>
-<tr><td>Proving $\exists!$ (unique existence)</td><td>CW1 #10</td><td><span class="tag">medium</span></td></tr>
-<tr><td>Quotient–remainder cases (primes)</td><td>CW2 #5</td><td><span class="tag">medium</span></td></tr>
-<tr><td>Strong induction on a recurrence</td><td>CW2 #8</td><td><span class="tag">medium</span></td></tr>
-<tr><td>Logic, arguments, quantifiers, divisibility, mod, rationals</td><td>Tests 1 &amp; 2 material</td><td><span class="tag">expect some</span></td></tr>
+<tr><th>Topic</th><th>Practice-final problems</th><th>Weight</th></tr>
+<tr><td>Set definitions + subset/equality proofs</td><td>CW1 #1, #2, #3, #4, #5, #11</td><td>Most of the exam</td></tr>
+<tr><td>Cartesian products, power sets, indexed sets</td><td>CW1 #12; CW2 #1, #2, #3, #4</td><td>Most of the exam</td></tr>
+<tr><td>Functions: definitions, bijections, inverses, composition</td><td>CW1 #6, #7, #8, #9; CW2 #6, #7</td><td>Most of the exam</td></tr>
+<tr><td>Proving $\exists!$ (unique existence)</td><td>CW1 #10</td><td>One problem</td></tr>
+<tr><td>Quotient–remainder cases (primes)</td><td>CW2 #5</td><td>One problem</td></tr>
+<tr><td>Strong induction on a recurrence</td><td>CW2 #8</td><td>One problem</td></tr>
+<tr><td>Logic, arguments, quantifiers, divisibility, mod, rationals</td><td>Tests 1 &amp; 2 material</td><td>Likely, in smaller parts</td></tr>
 </table>
 </div>
 
@@ -307,7 +311,7 @@
 </div>
 <p>The heart of most proofs in this course is <strong>unpacking definitions</strong>. "$n$ is odd" becomes "$n = 2k + 1$ for some integer $k$." Then you finish by <em>repacking</em>: show the result has the form the definition needs, and say why the new coefficient is an integer ("since integers are closed under addition and multiplication").</p>
 <div class="box warn"><span class="label">Use different letters</span>
-<p>If $m$ and $n$ are both odd, write $m = 2k + 1$ and $n = 2j + 1$. Using the same $k$ for both quietly assumes $m = n$, and that error costs real points.</p>
+<p>If $m$ and $n$ are both odd, write $m = 2k + 1$ and $n = 2j + 1$. Using the same $k$ for both assumes $m = n$, and that error costs real points.</p>
 </div>
 
 <h3>Proof by contrapositive</h3>
@@ -324,7 +328,7 @@
 <h3>Biconditionals and TFAE</h3>
 <p>For "$P$ iff $Q$," write two labeled parts: <strong>(⇒)</strong> assume $P$, show $Q$. <strong>(⇐)</strong> assume $Q$, show $P$. Each direction can use its own method; using contrapositive for one direction is common.</p>
 
-<h3>Unique existence $(\exists! x)P(x)$ <span class="tag hot">CW1 #10</span></h3>
+<h3>Unique existence $(\exists! x)P(x)$ <span class="src-note">CW1 #10</span></h3>
 <div class="box tmpl"><span class="label">Template</span>
 <p><strong>Existence:</strong> exhibit a specific $a$ and verify $P(a)$.<br>
 <strong>Uniqueness:</strong> suppose $P(a)$ and $P(b)$ for some $a, b$ in the domain. Show $a = b$.</p>
@@ -393,8 +397,8 @@ Since $k$, $a$, $b$ are integers, $k(a+b)$ is an integer. So $m \mid (a^2 - b^2)
 <li><strong>Divisibility $d \mid f(n)$:</strong> write the IH as $f(k) = d\,m$. Rewrite $f(k+1)$ so that $f(k)$ appears, substitute $dm$, and factor out $d$. Example: $25^{k+1} - 1 = 25 \cdot 25^k - 1 = 25(24m + 1) - 1 = 24(25m + 1)$.</li>
 </ul>
 
-<h3>Strong induction (recurrences) <span class="tag hot">CW2 #8</span></h3>
-<p>When $a_n$ depends on the previous <strong>two</strong> (or three) terms, one previous case isn't enough. You need the formula for $a_k$ <em>and</em> $a_{k-1}$ (and $a_{k-2}$).</p>
+<h3>Strong induction (recurrences) <span class="src-note">CW2 #8</span></h3>
+<p>When $a_n$ depends on the previous <strong>two</strong> (or three) terms, the step needs the formula for $a_k$ <em>and</em> $a_{k-1}$ (and $a_{k-2}$).</p>
 <div class="box tmpl"><span class="label">Template: recurrence with 2 previous terms</span>
 <p class="proof"><strong>Basis.</strong> Check the formula for $n = 0$ and $n = 1$. You need as many base cases as the recurrence looks back.<br>
 <strong>IH.</strong> Let $k \ge 1$ be an integer and suppose the formula holds for <em>all</em> integers $i$ with $0 \le i \le k$.<br>
@@ -411,8 +415,8 @@ Since $k$, $a$, $b$ are integers, $k(a+b)$ is an integer. So $m \mid (a^2 - b^2)
 
 <!-- ===================================================== -->
 <section id="sets">
-<h2><span class="num">7</span>Sets <span class="tag hot">heavy on the final</span></h2>
-<p class="lede">This is the core of Classwork 1 and 2. Master three moves and you can do nearly every set problem.</p>
+<h2><span class="num">7</span>Sets</h2>
+<p class="lede">Most of Classwork 1 and 2, so most of the final. Master three moves and you can do nearly every set problem.</p>
 
 <h3>Move 1: element chasing to prove $A \subseteq B$</h3>
 <div class="box tmpl"><span class="label">Template</span>
@@ -420,7 +424,7 @@ Since $k$, $a$, $b$ are integers, $k(a+b)$ is an integer. So $m \mid (a^2 - b^2)
 </div>
 <p><strong>To prove $A \not\subseteq B$:</strong> give one specific element that is in $A$ but not in $B$, and verify both facts.</p>
 
-<h3>Move 2: proving $A = B$ (two methods) <span class="tag hot">CW1 #2b</span></h3>
+<h3>Move 2: proving $A = B$ (two methods) <span class="src-note">CW1 #2b</span></h3>
 <ol>
 <li><strong>Double inclusion.</strong> Prove $A \subseteq B$ and $B \subseteq A$. By the Axiom of Extension, $A = B$. This always works.</li>
 <li><strong>Chain of "iff"s.</strong> Show $x \in A \iff \cdots \iff x \in B$, where each step is a definition or a logical equivalence (distributive law, De Morgan, and so on). It's faster, but <em>every</em> link must really be reversible.</li>
@@ -476,8 +480,8 @@ Since $k$, $a$, $b$ are integers, $k(a+b)$ is an integer. So $m \mid (a^2 - b^2)
 
 <!-- ===================================================== -->
 <section id="functions">
-<h2><span class="num">8</span>Functions <span class="tag hot">heavy on the final</span></h2>
-<p class="lede">CW1 #6–9 and CW2 #6–7. The practice final has two "prove bijective and find $f^{-1}$" problems and two composition proofs.</p>
+<h2><span class="num">8</span>Functions</h2>
+<p class="lede">CW1 #6–9 and CW2 #6–7, the other big share of the final. The practice final has two "prove bijective and find $f^{-1}$" problems and two composition proofs.</p>
 
 <h3>Proving $f$ is injective</h3>
 <div class="box tmpl"><span class="label">Template</span>
@@ -492,9 +496,9 @@ Since $k$, $a$, $b$ are integers, $k(a+b)$ is an integer. So $m \mid (a^2 - b^2)
 <p><strong>Not surjective:</strong> give a $y \in B$ and show no $x \in A$ maps to it.</p>
 
 <div class="box warn"><span class="label">The domain checks A-students remember</span>
-<p>1. <strong>Well-defined:</strong> if the codomain excludes a value (like $\mathbb R - \{5\}$), show $f(x)$ never equals it. Otherwise $f$ isn't even a function into $B$.<br>
-2. <strong>Preimage in domain:</strong> in the surjectivity proof, show your $x$ isn't an excluded point (like $x \ne 2$).<br>
-3. <strong>Verify, don't just solve:</strong> actually compute $f(x)$ with your $x$ and show it equals $y$.</p>
+<p>1. <strong>Well-defined:</strong> if the codomain excludes a value (like $\mathbb R - \{5\}$), show $f(x)$ never equals it. Without this check, $f$ is not a function into $B$ at all.<br>
+2. <strong>Preimage in domain:</strong> in the surjectivity proof, show your $x$ lies in the domain (for example, $x \ne 2$).<br>
+3. <strong>Verify, don't just solve:</strong> compute $f(x)$ with your $x$ and show it equals $y$.</p>
 </div>
 
 <h3>Finding $f^{-1}$</h3>
@@ -510,8 +514,8 @@ Since $k$, $a$, $b$ are integers, $k(a+b)$ is an integer. So $m \mid (a^2 - b^2)
 <div class="table-wrap">
 <table class="left">
 <tr><th>If…</th><th>then…</th><th>Proof idea</th></tr>
-<tr><td>$g \circ f$ injective</td><td>$f$ injective <span class="tag hot">CW2 #6</span></td><td>Apply $g$ to both sides of $f(a_1) = f(a_2)$.</td></tr>
-<tr><td>$g \circ f$ surjective</td><td>$g$ surjective <span class="tag hot">CW2 #7</span></td><td>For $c \in C$, the $a$ with $g(f(a)) = c$ gives $b = f(a)$.</td></tr>
+<tr><td>$g \circ f$ injective</td><td>$f$ injective (CW2 #6)</td><td>Apply $g$ to both sides of $f(a_1) = f(a_2)$.</td></tr>
+<tr><td>$g \circ f$ surjective</td><td>$g$ surjective (CW2 #7)</td><td>For $c \in C$, the $a$ with $g(f(a)) = c$ gives $b = f(a)$.</td></tr>
 <tr><td>$f, g$ injective</td><td>$g \circ f$ injective</td><td>$g(f(a_1)) = g(f(a_2)) \Rightarrow f(a_1) = f(a_2) \Rightarrow a_1 = a_2$.</td></tr>
 <tr><td>$f, g$ surjective</td><td>$g \circ f$ surjective</td><td>Pull $c$ back through $g$, then through $f$.</td></tr>
 <tr><td>$f, g$ bijective</td><td>$g \circ f$ bijective, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$</td><td>Combine the two above.</td></tr>
@@ -733,7 +737,7 @@ The third step is the negation rule for a universal statement. So the two sets h
 &nbsp;&nbsp;$r = 2$: $p = 6q + 2 = 2(3q + 1)$, so $2 \mid p$.<br>
 &nbsp;&nbsp;$r = 4$: $p = 6q + 4 = 2(3q + 2)$, so $2 \mid p$.<br>
 &nbsp;&nbsp;$r = 3$: $p = 6q + 3 = 3(2q + 1)$, so $3 \mid p$.<br>
-In the first three cases, $2$ is a divisor of $p$ with $1 &lt; 2 &lt; p$ (since $p &gt; 3$), so $p$ isn't prime. In the last case, $3$ is a divisor with $1 &lt; 3 &lt; p$, so again $p$ isn't prime. Each case contradicts the primality of $p$. Therefore $r = 1$ or $r = 5$, that is, $p = 6q + 1$ or $p = 6q + 5$. ∎</p>
+In the first three cases, $2$ is a divisor of $p$ with $1 &lt; 2 &lt; p$ (since $p &gt; 3$), so $p$ is composite. In the last case, $3$ is a divisor with $1 &lt; 3 &lt; p$, so again $p$ is composite. Each case contradicts the primality of $p$. Therefore $r = 1$ or $r = 5$, that is, $p = 6q + 1$ or $p = 6q + 5$. ∎</p>
 <p class="why">Why "$p &gt; 3$" matters: $2 = 6\cdot0 + 2$ and $3 = 6\cdot0 + 3$ are prime, and they're exactly the cases where the divisor 2 or 3 equals $p$ itself.</p>
 </div></details>
 </div>
@@ -765,10 +769,10 @@ In the first three cases, $2$ is a divisor of $p$ with $1 &lt; 2 &lt; p$ (since 
 $$\begin{aligned}
 a_{k+1} &amp;= 5\big(5 \cdot 3^k + 7 \cdot 2^k\big) - 6\big(5 \cdot 3^{k-1} + 7 \cdot 2^{k-1}\big)\\
 &amp;= 25 \cdot 3^k + 35 \cdot 2^k - 30 \cdot 3^{k-1} - 42 \cdot 2^{k-1}\\
-&amp;= 25 \cdot 3^k + 35 \cdot 2^k - 10 \cdot 3^{k} - 21 \cdot 2^{k} \qquad (30 \cdot 3^{k-1} = 10\cdot 3^k,\ 42 \cdot 2^{k-1} = 21 \cdot 2^k)\\
+&amp;= 25 \cdot 3^k + 35 \cdot 2^k - 10 \cdot 3^{k} - 21 \cdot 2^{k}\\
 &amp;= 15 \cdot 3^k + 14 \cdot 2^k = 5 \cdot 3^{k+1} + 7 \cdot 2^{k+1}.
 \end{aligned}$$
-So $P(k+1)$ holds. By strong induction, $a_n = 5 \cdot 3^n + 7 \cdot 2^n$ for all $n \ge 0$. ∎</p>
+The third line uses $30 \cdot 3^{k-1} = 10 \cdot 3^k$ and $42 \cdot 2^{k-1} = 21 \cdot 2^k$. So $P(k+1)$ holds. By strong induction, $a_n = 5 \cdot 3^n + 7 \cdot 2^n$ for all $n \ge 0$. ∎</p>
 </div></details>
 </div>
 </section>
@@ -895,7 +899,7 @@ By strong induction, the formula holds for all $n \ge 0$. ∎</p>
 <div class="stmt">Prove: there exists an integer $n$ such that $5n^2 - 4n + 6$ is prime.</div>
 <details><summary>Show solution</summary><div class="sol">
 <p class="proof">Let $n = 1$. Then $5(1)^2 - 4(1) + 6 = 7$, which is prime. So such an integer exists. ∎</p>
-<p class="why">Constructive existence: one example is a complete proof. (Note that $n = 0$ gives $6$, which isn't prime.)</p>
+<p class="why">Constructive existence: one example is a complete proof. (Note that $n = 0$ gives $6$, which is composite.)</p>
 </div></details>
 </div>
 
@@ -1280,7 +1284,7 @@ $$f_{k+1} = 7(3\cdot2^k + 2\cdot5^k) - 10(3\cdot2^{k-1} + 2\cdot5^{k-1}) = 21\cd
 </div></details>
 </div>
 
-<p class="why" style="color:var(--muted)">PS9 #2 assigns Epp §1.2 exercises 1, 2, 7, 9. Those come from the textbook rather than the handout, so they aren't reproduced here. They're basic set-notation drills, and the <a href="#sets">Sets</a> section covers the same ideas.</p>
+<p class="why" style="color:var(--muted)">PS9 #2 assigns Epp §1.2 exercises 1, 2, 7, 9. Those exercises are in the textbook, so they aren't reproduced here. They're basic set-notation drills, and the <a href="#sets">Sets</a> section covers the same ideas.</p>
 </section>
 
 <!-- ===================================================== -->
@@ -1344,7 +1348,7 @@ $$f_{k+1} = 7(3\cdot2^k + 2\cdot5^k) - 10(3\cdot2^{k-1} + 2\cdot5^{k-1}) = 21\cd
   <button id="tt-go" type="button">Build table</button>
   <div class="out" id="tt-out"></div>
 </div>
-<p style="color:var(--muted);font-size:14px;margin-top:40px">Built for personal study from MATH 2534 (Fall 2026) course materials. Course policy prohibits posting class materials or solutions publicly, so keep this repository private.</p>
+<p style="color:var(--muted);font-size:14px;margin-top:40px">Built for personal study from MATH 2534 (Fall 2026) course materials. The course policy limits sharing class materials and solutions to students enrolled this semester.</p>
 </section>
 
 </main>

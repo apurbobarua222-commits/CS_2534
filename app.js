@@ -213,7 +213,7 @@ function buildTable() {
     }
     html += "</table></div>";
     let verdict = `<p class="verdict">${keyA} is ${allA ? "a tautology (always T)." : noneA ? "a contradiction (always F)." : "neither a tautology nor a contradiction."}</p>`;
-    if (B) verdict += `<p class="verdict">${same ? `✅ ${keyA} ⇔ ${keyB}: the two columns match in every row, so they are logically equivalent.` : `❌ ${keyA} and ${keyB} are not logically equivalent: some row gives different values.`}</p>`;
+    if (B) verdict += `<p class="verdict">${same ? `Equivalent: ${keyA} ⇔ ${keyB}. The two columns match in every row.` : `Not equivalent: ${keyA} and ${keyB} differ in at least one row.`}</p>`;
     out.innerHTML = html + verdict;
   } catch (e) {
     out.innerHTML = `<p class="err">${e.message}</p>`;
@@ -228,7 +228,19 @@ function setupTool() {
   );
 }
 
+/* ---------- "Show solution" / "Hide solution" ---------- */
+function setupSolutions() {
+  document.querySelectorAll(".problem details").forEach((d) => {
+    const s = d.querySelector("summary");
+    if (!s) return;
+    d.addEventListener("toggle", () => {
+      s.textContent = d.open ? "Hide solution" : "Show solution";
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  setupSolutions();
   renderMath(document.body);
   setupProgress();
   setupNav();

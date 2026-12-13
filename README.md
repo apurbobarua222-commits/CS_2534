@@ -23,4 +23,4 @@ python3 -m http.server 8765
 
 ## Note
 
-This is built for personal study. The course policy prohibits posting class materials or solutions publicly, so keep this repository **private**.
+This is built for personal study. The course policy limits sharing class materials and solutions to students enrolled this semester.
