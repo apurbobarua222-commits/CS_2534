@@ -133,7 +133,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
   border-radius: var(--radius);
   padding: 14px 18px;
   margin: 16px 0;
-  border-left: 4px solid;
+  border: 1px solid;
 }
 .box > .label {
   display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em;
@@ -141,13 +141,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 }
 .box p:first-of-type { margin-top: 0; }
 .box p:last-child { margin-bottom: 0; }
-.def  { background: var(--def-bg);  border-color: var(--def); }
+.def  { background: var(--def-bg);  border-color: color-mix(in srgb, var(--def) 35%, transparent); }
 .def > .label { color: var(--def); }
-.tmpl { background: var(--tmpl-bg); border-color: var(--tmpl); }
+.tmpl { background: var(--tmpl-bg); border-color: color-mix(in srgb, var(--tmpl) 35%, transparent); }
 .tmpl > .label { color: var(--tmpl); }
-.warn { background: var(--warn-bg); border-color: var(--warn); }
+.warn { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
 .warn > .label { color: var(--warn); }
-.ex   { background: var(--ex-bg);   border-color: var(--ex); }
+.ex   { background: var(--ex-bg);   border-color: color-mix(in srgb, var(--ex) 35%, transparent); }
 .ex > .label { color: var(--ex); }
 
 /* ---------- tables ---------- */
@@ -187,7 +187,7 @@ td.hl, th.hl { background: var(--tmpl-bg); font-weight: 600; }
   cursor: pointer; user-select: none; white-space: nowrap;
 }
 .gotit input { accent-color: var(--tmpl); width: 16px; height: 16px; }
-.problem.done { border-color: var(--tmpl); }
+.problem.done { border-color: color-mix(in srgb, var(--tmpl) 35%, transparent); }
 
 /* proof layout */
 .proof { font-family: var(--serif); font-size: 1.04rem; }
@@ -206,7 +206,7 @@ td.hl, th.hl { background: var(--tmpl-bg); font-weight: 600; }
 .card summary::-webkit-details-marker { display: none; }
 .card summary::after { content: " +"; color: var(--muted); font-weight: 400; }
 .card[open] summary::after { content: " −"; }
-.card[open] { background: var(--def-bg); border-color: var(--def); }
+.card[open] { background: var(--def-bg); border-color: color-mix(in srgb, var(--def) 35%, transparent); }
 .card .back { margin-top: 8px; }
 
 /* progress */
