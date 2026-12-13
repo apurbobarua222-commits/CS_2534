@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATH 2534 Final Exam Study Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+
+<button class="menu-btn" type="button">☰ Topics</button>
+
+<aside class="sidebar">
+  <div class="brand">MATH 2534 · Discrete Math</div>
+  <div class="sub">Final exam study guide · Tue Dec 15, 7:45 AM</div>
+  <nav>
+    <a href="#plan">Game plan</a>
+    <a href="#flash">Definitions to memorize</a>
+    <div class="group">Learn it</div>
+    <a href="#logic">1 · Propositional logic</a>
+    <a href="#arguments">2 · Arguments &amp; formal proofs</a>
+    <a href="#quant">3 · Predicates &amp; quantifiers</a>
+    <a href="#methods">4 · Proof methods</a>
+    <a href="#numthy">5 · Number theory toolkit</a>
+    <a href="#induction">6 · Induction</a>
+    <a href="#sets">7 · Sets <span class="tag hot">final</span></a>
+    <a href="#functions">8 · Functions <span class="tag hot">final</span></a>
+    <div class="group">Practice it</div>
+    <a href="#pf">Practice final (CW 1 + 2)</a>
+    <a href="#extra">More final-style problems</a>
+    <a href="#mock2">Mock Test 2</a>
+    <a href="#test1">Test 1 review (PS 1–3)</a>
+    <a href="#ps">Problem Sets 4–9</a>
+    <div class="group">Tools</div>
+    <a href="#templates">Proof template sheet</a>
+    <a href="#mistakes">Mistakes that cost points</a>
+    <a href="#tt">Truth table checker</a>
+  </nav>
+  <div class="progress-mini" data-progress="all">
+    <div class="progress"><div></div></div>
+    <span class="ptext"></span>
+  </div>
+</aside>
+
+<main>
+
+<!-- ===================================================== -->
+<section id="plan">
+<h1>MATH 2534 Final Exam Study Guide</h1>
+<p class="lede">Everything from the semester, taught at the level you need for an A. It's built from your problem sets, Mock Test 2, and the two classwork sheets your instructor gave as the practice final.</p>
+
+<div class="box def">
+<span class="label">The exam</span>
+<p><strong>Tuesday, December 15, 7:45–9:45 AM, USLB 110.</strong> It's comprehensive and worth 30% of your grade. Your instructor said it will look like the practice final, which is <strong>Classwork 1 + Classwork 2</strong>.</p>
+</div>
+
+<h3>What the practice final tells you</h3>
+<p>Here is every problem on Classwork 1 and 2, sorted by topic. Plan for the real final to have this same mix.</p>
+<div class="table-wrap">
+<table class="left">
+<tr><th>Topic</th><th>Practice-final problems</th><th>How much</th></tr>
+<tr><td>Set definitions + subset/equality proofs</td><td>CW1 #1, #2, #3, #4, #5, #11</td><td><span class="tag hot">heavy</span></td></tr>
+<tr><td>Cartesian products, power sets, indexed sets</td><td>CW1 #12; CW2 #1, #2, #3, #4</td><td><span class="tag hot">heavy</span></td></tr>
+<tr><td>Functions: definitions, bijections, inverses, composition</td><td>CW1 #6, #7, #8, #9; CW2 #6, #7</td><td><span class="tag hot">heavy</span></td></tr>
+<tr><td>Proving $\exists!$ (unique existence)</td><td>CW1 #10</td><td><span class="tag">medium</span></td></tr>
+<tr><td>Quotient–remainder cases (primes)</td><td>CW2 #5</td><td><span class="tag">medium</span></td></tr>
+<tr><td>Strong induction on a recurrence</td><td>CW2 #8</td><td><span class="tag">medium</span></td></tr>
+<tr><td>Logic, arguments, quantifiers, divisibility, mod, rationals</td><td>Tests 1 &amp; 2 material</td><td><span class="tag">expect some</span></td></tr>
+</table>
+</div>
+
+<div class="box warn">
+<span class="label">How proofs are graded (course policy)</span>
+<p><strong>100%</strong>: the argument is correct, clearly organized, uses notation properly, and is written in <em>complete, grammatical sentences</em>. <strong>90%</strong>: small math errors. <strong>70%</strong>: good ideas but overall incorrect. <strong>0%</strong>: a serious misconception.</p>
+<p>So write proofs as sentences ("Let $x \in A$. Then…"). A string of symbols with no words can lose points even when the math is right.</p>
+</div>
+
+<h3>A three-day plan</h3>
+<ol>
+<li><strong>Day 1 (Sat Dec 12):</strong> Read <a href="#sets">Sets</a> and <a href="#functions">Functions</a>. Then do Classwork 1 on paper with the solutions closed, and check your work against the <a href="#pf">practice final</a> solutions.</li>
+<li><strong>Day 2 (Sun Dec 13):</strong> Do Classwork 2 cold. Then work through <a href="#methods">Proof methods</a>, <a href="#numthy">Number theory</a>, and <a href="#induction">Induction</a>, and redo <a href="#mock2">Mock Test 2</a>.</li>
+<li><strong>Day 3 (Mon Dec 14):</strong> Review <a href="#logic">Logic</a>, <a href="#arguments">Arguments</a>, and <a href="#quant">Quantifiers</a> using the <a href="#test1">Test 1 review</a>. Drill the <a href="#flash">definitions</a> until you can write each one word for word, then do the <a href="#extra">extra problems</a>. Redo anything you haven't checked off.</li>
+<li><strong>Exam morning:</strong> Reread the <a href="#templates">template sheet</a> and <a href="#mistakes">mistakes list</a>. Nothing new.</li>
+</ol>
+<p>Each problem has an "I can do this cold" checkbox. Your browser remembers what you checked, and the bar in the sidebar tracks your progress.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="flash">
+<h2>Definitions to memorize</h2>
+<p>Classwork 1 asks you to <em>state</em> definitions (#1a, #2a, #6, #7), so expect free points for exact wording. Read each term, say the definition out loud, then click to check yourself.</p>
+
+<h4>Sets</h4>
+<div class="cards">
+<details class="card"><summary>$A \subseteq B$ (subset)</summary><div class="back">$A \subseteq B$ iff every element of $A$ is an element of $B$: $(\forall x \in U)[x \in A \to x \in B]$.</div></details>
+<details class="card"><summary>$A \not\subseteq B$</summary><div class="back">There is at least one element of $A$ that is not in $B$: $(\exists x \in U)[x \in A \wedge x \notin B]$.</div></details>
+<details class="card"><summary>Axiom of Extension (set equality)</summary><div class="back">Two sets are equal iff they have exactly the same elements: $A = B \iff (\forall x)[x \in A \leftrightarrow x \in B]$. Equivalently, $A = B$ iff $A \subseteq B$ and $B \subseteq A$.</div></details>
+<details class="card"><summary>Empty set $\emptyset$</summary><div class="back">The set with no elements. It is a subset of every set (vacuously), and it is unique.</div></details>
+<details class="card"><summary>$A \cup B$, $A \cap B$</summary><div class="back">$A \cup B = \{x \in U \mid x \in A \vee x \in B\}$<br>$A \cap B = \{x \in U \mid x \in A \wedge x \in B\}$</div></details>
+<details class="card"><summary>$A - B$, $A^c$</summary><div class="back">$A - B = \{x \in U \mid x \in A \wedge x \notin B\}$<br>$A^c = \{x \in U \mid x \notin A\} = U - A$</div></details>
+<details class="card"><summary>Disjoint</summary><div class="back">$A$ and $B$ are disjoint iff $A \cap B = \emptyset$ (no common elements).</div></details>
+<details class="card"><summary>Cartesian product $A \times B$</summary><div class="back">$A \times B = \{(a, b) \mid a \in A \text{ and } b \in B\}$, the set of all <em>ordered</em> pairs. $(a,b) = (c,d)$ iff $a = c$ and $b = d$.</div></details>
+<details class="card"><summary>Power set $\mathscr{P}(A)$</summary><div class="back">The set of all subsets of $A$: $X \in \mathscr{P}(A) \iff X \subseteq A$. If $|A| = n$ then $|\mathscr{P}(A)| = 2^n$.</div></details>
+<details class="card"><summary>$\bigcup_{i=1}^{n} A_i$ and $\bigcap_{i=1}^{n} A_i$</summary><div class="back">$x \in \bigcup A_i \iff x \in A_i$ for <strong>at least one</strong> $i$.<br>$x \in \bigcap A_i \iff x \in A_i$ for <strong>every</strong> $i$.</div></details>
+</div>
+
+<h4>Functions</h4>
+<div class="cards">
+<details class="card"><summary>Function $f$ from $A$ to $B$</summary><div class="back">A relation $f \subseteq A \times B$ such that <strong>every</strong> $a \in A$ is related to <strong>exactly one</strong> $b \in B$. That is, for each $a \in A$ there is a unique $b \in B$ with $(a, b) \in f$, and we write $f(a) = b$.</div></details>
+<details class="card"><summary>Injective (one-to-one)</summary><div class="back">For all $x_1, x_2 \in A$: if $f(x_1) = f(x_2)$, then $x_1 = x_2$. (Equivalently, $x_1 \ne x_2 \Rightarrow f(x_1) \ne f(x_2)$.)</div></details>
+<details class="card"><summary>Surjective (onto)</summary><div class="back">For every $b \in B$ there exists $a \in A$ with $f(a) = b$. (The range equals the codomain.)</div></details>
+<details class="card"><summary>Bijective</summary><div class="back">Both injective and surjective. Exactly the functions that have an inverse $f^{-1}: B \to A$.</div></details>
+<details class="card"><summary>Inverse function $f^{-1}$</summary><div class="back">For a bijection $f: A \to B$, $f^{-1}: B \to A$ is defined by $f^{-1}(b) = a \iff f(a) = b$. Then $f^{-1}(f(a)) = a$ and $f(f^{-1}(b)) = b$.</div></details>
+<details class="card"><summary>Composition $g \circ f$</summary><div class="back">For $f: A \to B$ and $g: B \to C$, $g \circ f : A \to C$ is $(g \circ f)(x) = g(f(x))$.</div></details>
+</div>
+
+<h4>Number theory</h4>
+<div class="cards">
+<details class="card"><summary>Even / odd</summary><div class="back">$n$ is even iff $n = 2k$ for some integer $k$. $n$ is odd iff $n = 2k + 1$ for some integer $k$.</div></details>
+<details class="card"><summary>$a \mid b$ (divides)</summary><div class="back">For integers $a \ne 0$ and $b$: $a \mid b$ iff $b = ak$ for some integer $k$.</div></details>
+<details class="card"><summary>Prime</summary><div class="back">An integer $n &gt; 1$ is prime iff its only positive divisors are $1$ and $n$. Composite: $n = rs$ with $1 &lt; r, s &lt; n$.</div></details>
+<details class="card"><summary>Rational</summary><div class="back">$r$ is rational iff $r = a/b$ for some integers $a, b$ with $b \ne 0$. Irrational = real but not rational.</div></details>
+<details class="card"><summary>$a \equiv b \pmod m$</summary><div class="back">For $m &gt; 0$: $a \equiv b \pmod m$ iff $m \mid (a - b)$, i.e., $a - b = mk$ for some integer $k$.</div></details>
+<details class="card"><summary>Quotient–Remainder Theorem</summary><div class="back">Given an integer $n$ and a positive integer $d$, there exist <strong>unique</strong> integers $q$ and $r$ with $n = dq + r$ and $0 \le r &lt; d$.</div></details>
+<details class="card"><summary>Perfect cube</summary><div class="back">$n$ is a perfect cube iff $n = k^3$ for some integer $k$.</div></details>
+</div>
+
+<h4>Logic</h4>
+<div class="cards">
+<details class="card"><summary>Statement</summary><div class="back">A sentence that is definitely true or definitely false (not both).</div></details>
+<details class="card"><summary>Tautology / contradiction</summary><div class="back">A statement form that is always true / always false, no matter the truth values of its variables.</div></details>
+<details class="card"><summary>Logical implication $P \Rightarrow Q$</summary><div class="back">$P$ logically implies $Q$ iff $P \to Q$ is a tautology.</div></details>
+<details class="card"><summary>Logical equivalence $P \Leftrightarrow Q$</summary><div class="back">$P \Leftrightarrow Q$ iff $P \leftrightarrow Q$ is a tautology, i.e., their truth-table columns match in every row.</div></details>
+<details class="card"><summary>Valid argument</summary><div class="back">An argument form with premises $P_1, \dots, P_n$ and conclusion $Q$ is valid iff $(P_1 \wedge \cdots \wedge P_n) \to Q$ is a tautology: whenever all premises are true, the conclusion is true.</div></details>
+<details class="card"><summary>Rule of inference</summary><div class="back">A valid argument form, used as a building block in formal proofs (Modus Ponens, Modus Tollens, etc.).</div></details>
+<details class="card"><summary>$(\exists! x)P(x)$</summary><div class="back">There exists exactly one $x$ with $P(x)$. False iff no such $x$ exists, or at least two distinct ones exist.</div></details>
+<details class="card"><summary>Converse / inverse / contrapositive of $p \to q$</summary><div class="back">Converse: $q \to p$. Inverse: $\sim p \to \sim q$. Contrapositive: $\sim q \to \sim p$ (the only one equivalent to $p \to q$).</div></details>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="logic">
+<h2><span class="num">1</span>Propositional logic</h2>
+<p class="lede">Covered on Test 1 and Problem Set 1. This is where everything else starts: every proof is a chain of statements joined by these connectives.</p>
+
+<h3>The five connectives</h3>
+<div class="table-wrap">
+<table>
+<tr><th>$p$</th><th>$q$</th><th>$\sim p$</th><th>$p \wedge q$</th><th>$p \vee q$</th><th>$p \oplus q$</th><th>$p \to q$</th><th>$p \leftrightarrow q$</th></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td><strong>F</strong></td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+</table>
+</div>
+<ul>
+<li>$\vee$ is <em>inclusive</em> ("or both"). $\oplus$ is "one or the other, but not both."</li>
+<li>$p \to q$ is false in <strong>exactly one row</strong>: $p$ true and $q$ false. When $p$ is false the conditional is <em>vacuously true</em>.</li>
+<li>$p \leftrightarrow q$ is true exactly when $p$ and $q$ have the same truth value.</li>
+<li>With $n$ variables, a truth table has $2^n$ rows.</li>
+</ul>
+
+<h3>Ways to say $p \to q$</h3>
+<p>"If $p$ then $q$" means the same as: $p$ implies $q$; <strong>$p$ only if $q$</strong>; <strong>$q$ is necessary for $p$</strong>; <strong>$p$ is sufficient for $q$</strong>; $q$ if $p$; $q$ whenever $p$.</p>
+<div class="box warn"><span class="label">Classic trap</span>
+<p>"$p$ <em>only if</em> $q$" is $p \to q$, <strong>not</strong> $q \to p$. "$p$ if $q$" is $q \to p$. "$p$ iff $q$" is both.</p>
+</div>
+
+<h3>Converse, inverse, contrapositive</h3>
+<p>For $p \to q$: the <strong>contrapositive</strong> $\sim q \to \sim p$ is logically equivalent to it. The <strong>converse</strong> $q \to p$ and the <strong>inverse</strong> $\sim p \to \sim q$ are equivalent to each other, but <em>not</em> to the original.</p>
+<div class="box ex"><span class="label">Example</span>
+<p>"If $f$ is differentiable at $x_0$, then $f$ is continuous at $x_0$" (true). Its converse, "if continuous then differentiable," is false: think of $|x|$ at $0$. Its contrapositive, "if not continuous then not differentiable," is true.</p>
+</div>
+
+<h3>Equivalences to know cold</h3>
+<div class="table-wrap">
+<table class="left">
+<tr><th>Name</th><th>Equivalence</th></tr>
+<tr><td>Double negation</td><td>$\sim(\sim p) \Leftrightarrow p$</td></tr>
+<tr><td>De Morgan</td><td>$\sim(p \wedge q) \Leftrightarrow \sim p \vee \sim q$; $\quad\sim(p \vee q) \Leftrightarrow \sim p \wedge \sim q$</td></tr>
+<tr><td>Conditional as "or"</td><td>$p \to q \Leftrightarrow \sim p \vee q$</td></tr>
+<tr><td>Negating a conditional</td><td>$\sim(p \to q) \Leftrightarrow p \wedge \sim q$ <em>(not a conditional!)</em></td></tr>
+<tr><td>Contrapositive</td><td>$p \to q \Leftrightarrow \sim q \to \sim p$</td></tr>
+<tr><td>Biconditional</td><td>$p \leftrightarrow q \Leftrightarrow (p \to q) \wedge (q \to p)$</td></tr>
+<tr><td>Negating $\leftrightarrow$</td><td>$\sim(p \leftrightarrow q) \Leftrightarrow p \oplus q \Leftrightarrow (p \wedge \sim q) \vee (\sim p \wedge q)$</td></tr>
+<tr><td>Distributive</td><td>$p \wedge (q \vee r) \Leftrightarrow (p \wedge q) \vee (p \wedge r)$; $\quad p \vee (q \wedge r) \Leftrightarrow (p \vee q) \wedge (p \vee r)$</td></tr>
+<tr><td>Exportation (deduction)</td><td>$p \to (q \to r) \Leftrightarrow (p \wedge q) \to r$</td></tr>
+</table>
+</div>
+
+<h3>Proving an equivalence or implication with a truth table</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p><strong>$P \Leftrightarrow Q$:</strong> build one table with a column for $P$ and a column for $Q$. They're equivalent iff the two columns are identical in every row. Say so in a sentence at the end.</p>
+<p><strong>$P \Rightarrow Q$:</strong> show $P \to Q$ is a tautology. You can shortcut by checking only the rows where $P$ is true and confirming $Q$ is true there too.</p>
+</div>
+<p>You can check any of these with the <a href="#tt">truth table checker</a> at the bottom of the page.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="arguments">
+<h2><span class="num">2</span>Arguments &amp; formal proofs</h2>
+<p class="lede">Problem Set 2 and Test 1. Validity depends only on the <em>form</em> of an argument, never on what it's about.</p>
+
+<div class="box def"><span class="label">Valid argument</span>
+<p>Premises $P_1, \ldots, P_n$ and conclusion $Q$ form a valid argument iff $(P_1 \wedge \cdots \wedge P_n) \to Q$ is a tautology. In other words, it's impossible for every premise to be true while the conclusion is false.</p>
+</div>
+
+<h3>Rules of inference</h3>
+<div class="table-wrap">
+<table class="left">
+<tr><th>Rule</th><th>From…</th><th>…conclude</th></tr>
+<tr><td>Modus Ponens</td><td>$p \to q$, $p$</td><td>$q$</td></tr>
+<tr><td>Modus Tollens</td><td>$p \to q$, $\sim q$</td><td>$\sim p$</td></tr>
+<tr><td>Generalization (addition)</td><td>$p$</td><td>$p \vee q$</td></tr>
+<tr><td>Simplification</td><td>$p \wedge q$</td><td>$p$ (also $q$)</td></tr>
+<tr><td>Conjunction</td><td>$p$, $q$</td><td>$p \wedge q$</td></tr>
+<tr><td>Elimination (disjunctive syllogism)</td><td>$p \vee q$, $\sim p$</td><td>$q$</td></tr>
+<tr><td>Hypothetical syllogism (transitivity)</td><td>$p \to q$, $q \to r$</td><td>$p \to r$</td></tr>
+<tr><td>Proof by cases</td><td>$p \vee q$, $p \to r$, $q \to r$</td><td>$r$</td></tr>
+<tr><td>Constructive dilemma</td><td>$p \to r$, $q \to s$, $p \vee q$</td><td>$r \vee s$</td></tr>
+<tr><td>Destructive dilemma</td><td>$p \to r$, $q \to s$, $\sim r \vee \sim s$</td><td>$\sim p \vee \sim q$</td></tr>
+<tr><td>Contradiction rule</td><td>$\sim p \to c$ ($c$ a contradiction)</td><td>$p$</td></tr>
+</table>
+</div>
+
+<div class="box warn"><span class="label">Two fallacies</span>
+<p><strong>Converse error:</strong> $p \to q$, $q$, therefore $p$. Invalid. <strong>Inverse error:</strong> $p \to q$, $\sim p$, therefore $\sim q$. Invalid.</p>
+</div>
+
+<h3>Three ways to write a formal proof</h3>
+<div class="box tmpl"><span class="label">Template: direct formal proof</span>
+<p>Number every line. Each line is either a premise, a rule of inference applied to earlier lines (cite the line numbers), or a logical equivalence of an earlier line. The last line is the conclusion. Work backward first: ask what you need just before the conclusion.</p>
+</div>
+<div class="box tmpl"><span class="label">Template: proof by contradiction</span>
+<p>Add the <em>negation of the conclusion</em> as an extra assumption. Derive something of the form $t \wedge \sim t$. Then conclude the original conclusion by the contradiction rule.</p>
+</div>
+<div class="box tmpl"><span class="label">Template: deduction method</span>
+<p>Use this when the conclusion is a conditional $q \to r$. Because $[P \to (q \to r)] \Leftrightarrow [(P \wedge q) \to r]$, you may <strong>assume $q$</strong> as an extra premise and derive $r$. Then finish with "$q \to r$, by the deduction method."</p>
+</div>
+
+<h3>Showing an argument is <em>invalid</em></h3>
+<p>Give one assignment of T/F to the variables that makes every premise true and the conclusion false. Show the values of each premise and of the conclusion. You don't need the full table.</p>
+<p>Fully worked versions of every Problem Set 2 problem are in the <a href="#test1">Test 1 review</a>.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="quant">
+<h2><span class="num">3</span>Predicates &amp; quantifiers</h2>
+<p class="lede">Problem Set 3 and Test 1. You'll also use this in every later proof, because "prove it for all $n$" and "show some $x$ exists" mean very different jobs.</p>
+
+<p>A <strong>predicate</strong> $P(x)$ is a sentence with variables. It becomes a statement when you plug in values or quantify. Its <strong>truth set</strong> is $\{x \in D \mid P(x)\}$.</p>
+<ul>
+<li>$(\forall x \in D) P(x)$ is true iff $P(x)$ holds for <em>every</em> $x$ in $D$. One <strong>counterexample</strong> makes it false.</li>
+<li>$(\exists x \in D) P(x)$ is true iff <em>at least one</em> $x$ in $D$ makes $P(x)$ true. One example makes it true.</li>
+<li>$(\exists! x \in D) P(x)$ is true iff <em>exactly one</em> $x$ works.</li>
+</ul>
+
+<h3>Negating quantified statements</h3>
+<p>$$\sim(\forall x)P(x) \iff (\exists x)\sim P(x) \qquad\qquad \sim(\exists x)P(x) \iff (\forall x)\sim P(x)$$</p>
+<div class="box tmpl"><span class="label">Template: negate a nested statement</span>
+<p>Move the negation left to right through the statement. Flip every $\forall$ to $\exists$ and every $\exists$ to $\forall$. Keep the domains the same. Then negate the inner predicate, using De Morgan and $\sim(p \to q) \equiv p \wedge \sim q$.</p>
+</div>
+<div class="box ex"><span class="label">Example (PS 3 #2c, the limit definition)</span>
+<p>$(\forall \epsilon &gt; 0)(\exists N &gt; 0)(\forall n)[n &gt; N \to |a_n - L| &lt; \epsilon]$</p>
+<p>Negation: $(\exists \epsilon &gt; 0)(\forall N &gt; 0)(\exists n)[n &gt; N \wedge |a_n - L| \ge \epsilon]$.</p>
+</div>
+<div class="box warn"><span class="label">Order matters</span>
+<p>$(\forall n \in \mathbb Z)(\exists m \in \mathbb Z)[m + n = 1]$ is true: take $m = 1 - n$, a different $m$ for each $n$. $(\exists m)(\forall n)[m + n = 1]$ is false, since no single $m$ works for every $n$.</p>
+</div>
+
+<h3>Negating $\exists!$</h3>
+<p>$(\exists! x)P(x)$ fails when there's <em>no</em> $x$ <strong>or</strong> there are <em>two or more</em>:</p>
+<p>$$\sim(\exists! x)P(x) \iff (\forall x)\sim P(x) \;\vee\; (\exists x)(\exists y)[x \ne y \wedge P(x) \wedge P(y)]$$</p>
+
+<h3>Predicate implication</h3>
+<p>$P(x) \Rightarrow Q(x)$ means: whenever $P(a)$ is true, $Q(a)$ is true (truth set of $P$ $\subseteq$ truth set of $Q$). $P(x) \Leftrightarrow Q(x)$ means the truth sets are equal. To show $\not\Rightarrow$, give one $a$ with $P(a)$ true and $Q(a)$ false.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="methods">
+<h2><span class="num">4</span>Proof methods</h2>
+<p class="lede">Problem Sets 4–8 and Test 2. Before writing anything, look at the statement's logical form. The form tells you which method to use.</p>
+
+<div class="table-wrap">
+<table class="left">
+<tr><th>Statement looks like</th><th>Method</th></tr>
+<tr><td>$(\exists x)P(x)$</td><td><strong>Constructive existence:</strong> give a specific $x$ and verify $P(x)$.</td></tr>
+<tr><td>$(\forall x \in D)P(x)$ with $D$ small and finite</td><td><strong>Exhaustion:</strong> check every case.</td></tr>
+<tr><td>$(\forall x)P(x)$ is <em>false</em></td><td><strong>Counterexample:</strong> one $x$ where $P(x)$ fails.</td></tr>
+<tr><td>$(\forall x)[P(x) \to Q(x)]$</td><td><strong>Direct proof</strong> (generalizing from the generic particular).</td></tr>
+<tr><td>Same, but assuming $P$ gives you little to work with</td><td><strong>Contrapositive:</strong> prove $\sim Q(x) \to \sim P(x)$.</td></tr>
+<tr><td>"…is irrational", "there is no…", "…is empty"</td><td><strong>Contradiction:</strong> assume the negation, reach an impossibility.</td></tr>
+<tr><td>$P \leftrightarrow Q$</td><td>Prove <strong>both</strong> $P \to Q$ and $Q \to P$.</td></tr>
+<tr><td>"The following are equivalent: (a), (b), (c)"</td><td>Prove a cycle: (a)→(b)→(c)→(a).</td></tr>
+<tr><td>$(\exists! x)P(x)$</td><td><strong>Existence + uniqueness.</strong></td></tr>
+<tr><td>$(\forall n \ge n_0)P(n)$, $n$ an integer</td><td><strong>Induction</strong> (see section 6).</td></tr>
+</table>
+</div>
+
+<h3>Direct proof</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p class="proof"><strong>Proof.</strong> Let $x$ be an arbitrary [element of the domain] and suppose [hypothesis $P(x)$]. By definition of [term], [rewrite the hypothesis as an equation]. [Algebra.] Therefore [conclusion in the form its definition requires], so $Q(x)$. ∎</p>
+</div>
+<p>The heart of most proofs in this course is <strong>unpacking definitions</strong>. "$n$ is odd" becomes "$n = 2k + 1$ for some integer $k$." Then you finish by <em>repacking</em>: show the result has the form the definition needs, and say why the new coefficient is an integer ("since integers are closed under addition and multiplication").</p>
+<div class="box warn"><span class="label">Use different letters</span>
+<p>If $m$ and $n$ are both odd, write $m = 2k + 1$ and $n = 2j + 1$. Using the same $k$ for both quietly assumes $m = n$, and that error costs real points.</p>
+</div>
+
+<h3>Proof by contrapositive</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p class="proof"><strong>Proof (by contrapositive).</strong> We prove the equivalent statement: if $\sim Q(x)$, then $\sim P(x)$. Suppose $\sim Q(x)$. … Therefore $\sim P(x)$. Since the contrapositive is true, the original statement is true. ∎</p>
+</div>
+<p>Use this when the conclusion is a negative ("$n$ is <em>not</em> …") or when the hypothesis is hard to work with. Example: in "if $3n - 11$ is even, then $n$ is odd," it's much easier to start from "$n$ is even."</p>
+
+<h3>Proof by contradiction</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p class="proof"><strong>Proof.</strong> Suppose, for the sake of contradiction, that [the negation of the statement]. … This gives [something impossible, like $1 = 0$, $\tfrac12 \in \mathbb Z$, or "$a/b$ in lowest terms but both even"]. This is a contradiction, so the supposition is false and [the statement] is true. ∎</p>
+</div>
+
+<h3>Biconditionals and TFAE</h3>
+<p>For "$P$ iff $Q$," write two labeled parts: <strong>(⇒)</strong> assume $P$, show $Q$. <strong>(⇐)</strong> assume $Q$, show $P$. Each direction can use its own method; using contrapositive for one direction is common.</p>
+
+<h3>Unique existence $(\exists! x)P(x)$ <span class="tag hot">CW1 #10</span></h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p><strong>Existence:</strong> exhibit a specific $a$ and verify $P(a)$.<br>
+<strong>Uniqueness:</strong> suppose $P(a)$ and $P(b)$ for some $a, b$ in the domain. Show $a = b$.</p>
+<p><strong>Why it works:</strong> $(\exists! x)P(x)$ is false exactly when there's no $x$ with $P(x)$, or there are two different ones. Existence rules out the first case. Uniqueness rules out the second, because any two $x$'s satisfying $P$ must be equal.</p>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="numthy">
+<h2><span class="num">5</span>Number theory toolkit</h2>
+<p class="lede">The definitions behind most Test 2 proofs, plus the quotient–remainder technique from CW2 #5.</p>
+
+<h3>Parity, divisibility, rationals: always unpack</h3>
+<div class="grid2">
+<div class="box def"><span class="label">Unpack</span>
+<p>$n$ even → $n = 2k$<br>$n$ odd → $n = 2k+1$<br>$a \mid b$ → $b = ak$<br>$r \in \mathbb Q$ → $r = a/b$, $b \ne 0$<br>$a \equiv b \pmod m$ → $a - b = mk$</p>
+</div>
+<div class="box tmpl"><span class="label">Repack (and say why it's an integer)</span>
+<p>$= 2(\text{integer})$ → even<br>$= 2(\text{integer}) + 1$ → odd<br>$= a(\text{integer})$ → $a \mid$ it<br>$= \text{int}/\text{nonzero int}$ → rational<br>$= m(\text{integer})$ → congruent mod $m$</p>
+</div>
+</div>
+<div class="box ex"><span class="label">Model proof (Mock Test 2 #3)</span>
+<p class="proof"><strong>Claim.</strong> If $a \equiv b \pmod m$, then $a^2 \equiv b^2 \pmod m$.<br>
+<strong>Proof.</strong> Suppose $a \equiv b \pmod m$. By definition, $m \mid (a - b)$, so $a - b = mk$ for some integer $k$. Then
+$$a^2 - b^2 = (a - b)(a + b) = mk(a + b) = m\big[k(a + b)\big].$$
+Since $k$, $a$, $b$ are integers, $k(a+b)$ is an integer. So $m \mid (a^2 - b^2)$, which means $a^2 \equiv b^2 \pmod m$. ∎</p>
+</div>
+
+<h3>Quotient–Remainder Theorem and division into cases</h3>
+<div class="box def"><span class="label">Theorem</span>
+<p>For any integer $n$ and positive integer $d$, there are unique integers $q, r$ with $n = dq + r$ and $0 \le r &lt; d$.</p>
+</div>
+<p>So <strong>every</strong> integer is one of $dq, dq+1, \dots, dq + (d-1)$. That turns "for all integers" into $d$ cases you can check one at a time.</p>
+<div class="box warn"><span class="label">Negative numbers</span>
+<p>The remainder is never negative. $-612 \div 74$: $q = -9$, $r = 54$, because $-612 = 74(-9) + 54$. Not $q = -8$, $r = -20$.</p>
+</div>
+<div class="box tmpl"><span class="label">Template: "every [something] has the form …"</span>
+<p>Let $n$ be [an arbitrary one]. By the Quotient–Remainder Theorem with $d = \_\_$, $n = dq + r$ with $r \in \{0, 1, \dots, d-1\}$. Rule out each bad remainder (show $n$ would be even, or divisible by 3, and so on). The remaining remainders are exactly the forms you want.</p>
+</div>
+
+<h3>Decimal digits of repeating decimals (PS 7)</h3>
+<p>Find where the repeating block starts and its length $L$. Then the $n$-th digit depends only on the position inside the block, which you get from a remainder mod $L$.</p>
+
+<h3>Irrationality</h3>
+<p>Assume $\sqrt2$ is irrational (Epp Prop. 4.8.2: the "lowest terms, both even" contradiction). To show something like $7\sqrt2 + 5$ is irrational, suppose it equals a rational $r$, solve for $\sqrt2$, and show $\sqrt2$ would be rational. That's a contradiction.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="induction">
+<h2><span class="num">6</span>Mathematical induction</h2>
+<p class="lede">PS 8, PS 9, Mock Test 2 #7–8, and CW2 #8. It's highly predictable, so it's an easy place to bank points if you follow the format exactly.</p>
+
+<h3>Ordinary (weak) induction</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p class="proof"><strong>Let</strong> $P(n)$ be the statement "…". We show $P(n)$ holds for all integers $n \ge n_0$.<br>
+<strong>Basis step.</strong> $P(n_0)$: compute the left side and the right side separately and show they're equal.<br>
+<strong>Inductive hypothesis.</strong> Let $k \ge n_0$ be an arbitrary integer and suppose $P(k)$ is true, i.e., [write out $P(k)$ in full].<br>
+<strong>Inductive step.</strong> We must show $P(k+1)$: [write out what you're aiming for]. Start from one side of $P(k+1)$, <em>use the inductive hypothesis</em> (say where), and do algebra until you reach the other side.<br>
+<strong>Conclusion.</strong> By the principle of mathematical induction, $P(n)$ is true for all $n \ge n_0$. ∎</p>
+</div>
+
+<h4>The three standard shapes</h4>
+<ul>
+<li><strong>Sum $\sum_{i=1}^{n}$:</strong> $\sum_{i=1}^{k+1} = \Big(\sum_{i=1}^{k}\Big) + (\text{term } k{+}1)$, then replace the parenthesized sum using the IH and factor.</li>
+<li><strong>Product $\prod_{i=1}^{n}$:</strong> $\prod_{i=1}^{k+1} = \Big(\prod_{i=1}^{k}\Big) \cdot (\text{factor } k{+}1)$.</li>
+<li><strong>Divisibility $d \mid f(n)$:</strong> write the IH as $f(k) = d\,m$. Rewrite $f(k+1)$ so that $f(k)$ appears, substitute $dm$, and factor out $d$. Example: $25^{k+1} - 1 = 25 \cdot 25^k - 1 = 25(24m + 1) - 1 = 24(25m + 1)$.</li>
+</ul>
+
+<h3>Strong induction (recurrences) <span class="tag hot">CW2 #8</span></h3>
+<p>When $a_n$ depends on the previous <strong>two</strong> (or three) terms, one previous case isn't enough. You need the formula for $a_k$ <em>and</em> $a_{k-1}$ (and $a_{k-2}$).</p>
+<div class="box tmpl"><span class="label">Template: recurrence with 2 previous terms</span>
+<p class="proof"><strong>Basis.</strong> Check the formula for $n = 0$ and $n = 1$. You need as many base cases as the recurrence looks back.<br>
+<strong>IH.</strong> Let $k \ge 1$ be an integer and suppose the formula holds for <em>all</em> integers $i$ with $0 \le i \le k$.<br>
+<strong>Step.</strong> Since $k + 1 \ge 2$, the recurrence applies: $a_{k+1} = c_1 a_k + c_2 a_{k-1}$. Both $k$ and $k-1$ lie in $[0, k]$, so substitute the formula for each. Collect terms by base ($3^k$ terms together, $2^k$ terms together) and simplify to the formula at $k+1$.<br>
+<strong>Conclusion.</strong> By strong induction the formula holds for all $n \ge 0$. ∎</p>
+</div>
+<div class="box ex"><span class="label">Algebra trick</span>
+<p>Turn every power into the same exponent: $3^{k-1} = \tfrac13 \cdot 3^k$, so $30 \cdot 3^{k-1} = 10 \cdot 3^k$. Then just add coefficients.</p>
+</div>
+<div class="box warn"><span class="label">Where points are lost</span>
+<p>Missing a base case. An IH that says "assume it's true for $n$" (it should be "for some arbitrary $k$" or "for all $i \le k$"). Never visibly using the IH. Applying the recurrence when $k + 1$ is too small for it to hold. Your instructor explicitly asks for "a clear and proper formulation of the inductive hypothesis."</p>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="sets">
+<h2><span class="num">7</span>Sets <span class="tag hot">heavy on the final</span></h2>
+<p class="lede">This is the core of Classwork 1 and 2. Master three moves and you can do nearly every set problem.</p>
+
+<h3>Move 1: element chasing to prove $A \subseteq B$</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p class="proof"><strong>Proof.</strong> Let $x \in A$ be arbitrary. [Unpack: by definition of $A$, $x$ satisfies …] … Therefore $x \in B$. Since $x$ was arbitrary, $A \subseteq B$. ∎</p>
+</div>
+<p><strong>To prove $A \not\subseteq B$:</strong> give one specific element that is in $A$ but not in $B$, and verify both facts.</p>
+
+<h3>Move 2: proving $A = B$ (two methods) <span class="tag hot">CW1 #2b</span></h3>
+<ol>
+<li><strong>Double inclusion.</strong> Prove $A \subseteq B$ and $B \subseteq A$. By the Axiom of Extension, $A = B$. This always works.</li>
+<li><strong>Chain of "iff"s.</strong> Show $x \in A \iff \cdots \iff x \in B$, where each step is a definition or a logical equivalence (distributive law, De Morgan, and so on). It's faster, but <em>every</em> link must really be reversible.</li>
+</ol>
+<p>A third option: rewrite one side into the other using already-proven set identities.</p>
+
+<h3>Move 3: proving a set is empty</h3>
+<div class="box tmpl"><span class="label">Template (by contradiction)</span>
+<p class="proof">Suppose $S \ne \emptyset$. Then there is some element $x \in S$. [Unpack and reach a contradiction.] Hence $S$ has no elements, so $S = \emptyset$. ∎</p>
+</div>
+
+<h3>Set identities ↔ logic identities</h3>
+<p>Every set identity is a logic identity in disguise, with $\cap \leftrightarrow \wedge$, $\cup \leftrightarrow \vee$, ${}^c \leftrightarrow \sim$, $\subseteq \leftrightarrow \Rightarrow$.</p>
+<div class="table-wrap">
+<table class="left">
+<tr><th>Set identity</th><th>Comes from</th></tr>
+<tr><td>$A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$</td><td>$p \wedge (q \vee r) \Leftrightarrow (p \wedge q) \vee (p \wedge r)$</td></tr>
+<tr><td>$(A \cup B)^c = A^c \cap B^c$; $(A \cap B)^c = A^c \cup B^c$</td><td>De Morgan</td></tr>
+<tr><td>$\big(\bigcap A_i\big)^c = \bigcup A_i^c$</td><td>$\sim(\forall i)P(i) \Leftrightarrow (\exists i)\sim P(i)$</td></tr>
+<tr><td>$\big(\bigcup A_i\big)^c = \bigcap A_i^c$</td><td>$\sim(\exists i)P(i) \Leftrightarrow (\forall i)\sim P(i)$</td></tr>
+<tr><td>$A - B = A \cap B^c$</td><td>definition</td></tr>
+<tr><td>$A \cap \emptyset = \emptyset$, $A \cup \emptyset = A$, $A \times \emptyset = \emptyset$</td><td>"$x \in \emptyset$" is always false</td></tr>
+</table>
+</div>
+
+<h3>Cartesian products</h3>
+<p>Elements of $A \times B$ are <strong>ordered pairs</strong>. So when proving things about products, start with "Let $(x, y) \in \ldots$", not "Let $x \in \ldots$". Then $(x, y) \in A \times B \iff x \in A \wedge y \in B$.</p>
+<ul>
+<li>$|A \times B| = |A| \cdot |B|$, and $A \times B \ne B \times A$ in general.</li>
+<li>$\times$ distributes over $\cup$, $\cap$, and $-$: $A \times (B \cup C) = (A \times B) \cup (A \times C)$, and so on.</li>
+<li>$(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)$ is always true. But $(A \times B) \cup (C \times D) \subseteq (A \cup C) \times (B \cup D)$ is only a subset, because the right side contains "mixed" pairs like $(a, d)$.</li>
+</ul>
+
+<h3>Power sets</h3>
+<p>Elements of $\mathscr{P}(A)$ are <strong>sets</strong>. So start with "Let $X \in \mathscr P(\ldots)$". Then immediately translate: $X \in \mathscr{P}(A) \iff X \subseteq A$.</p>
+<div class="box ex"><span class="label">Example</span>
+<p>$\mathscr{P}(\{1, 2\}) = \{\emptyset, \{1\}, \{2\}, \{1, 2\}\}$. Note that $\emptyset \in \mathscr{P}(A)$ and $A \in \mathscr{P}(A)$ always.</p>
+</div>
+<ul>
+<li>$\mathscr{P}(A \cap B) = \mathscr{P}(A) \cap \mathscr{P}(B)$ is always true.</li>
+<li>$\mathscr{P}(A) \cup \mathscr{P}(B) \subseteq \mathscr{P}(A \cup B)$, but equality can fail: $\{1, 2\} \subseteq \{1\} \cup \{2\}$, yet $\{1, 2\}$ is a subset of neither.</li>
+</ul>
+
+<h3>Indexed unions and intersections</h3>
+<p>$\bigcup_{i=1}^{n} A_i$ is "in <em>at least one</em> $A_i$," an $\exists$. $\bigcap_{i=1}^{n} A_i$ is "in <em>every</em> $A_i$," a $\forall$. Write that out explicitly in proofs: "$x \in \bigcup_{i=1}^{n} B_i$, so $x \in B_j$ for some $j \in \{1, \dots, n\}$."</p>
+
+<h3>Sets defined by a formula, like $\{n \in \mathbb Z \mid n = 4l + 1\}$</h3>
+<p>To show $x$ is in such a set, find the integer that makes the formula work. For example, $4l + 3 = 4(l + 1) - 1$, so with $j = l + 1$ (an integer), $4l + 3$ has the form $4j - 1$.</p>
+<div class="box warn"><span class="label">Watch the logic of "prove or disprove"</span>
+<p>For "$A \subseteq B$?" with $A$ = multiples of 11 and $B$ = multiples of 33: decide first. Here it's false, since $11 \in A$ but $11 \notin B$. Then write either a proof or a single explicit counterexample. Don't write a proof of something false.</p>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="functions">
+<h2><span class="num">8</span>Functions <span class="tag hot">heavy on the final</span></h2>
+<p class="lede">CW1 #6–9 and CW2 #6–7. The practice final has two "prove bijective and find $f^{-1}$" problems and two composition proofs.</p>
+
+<h3>Proving $f$ is injective</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p class="proof">Let $x_1, x_2 \in A$ and suppose $f(x_1) = f(x_2)$. [Write out the formula on both sides and do algebra.] Hence $x_1 = x_2$, so $f$ is injective.</p>
+</div>
+<p><strong>Not injective:</strong> give $x_1 \ne x_2$ with $f(x_1) = f(x_2)$.</p>
+
+<h3>Proving $f$ is surjective</h3>
+<div class="box tmpl"><span class="label">Template</span>
+<p class="proof">Let $y \in B$ be arbitrary. <em>(Scratch work: solve $f(x) = y$ for $x$.)</em> Let $x = [\text{formula in } y]$. [Check that $x$ really is in the domain $A$.] Then $f(x) = \cdots = y$. So every $y \in B$ has a preimage, and $f$ is surjective.</p>
+</div>
+<p><strong>Not surjective:</strong> give a $y \in B$ and show no $x \in A$ maps to it.</p>
+
+<div class="box warn"><span class="label">The domain checks A-students remember</span>
+<p>1. <strong>Well-defined:</strong> if the codomain excludes a value (like $\mathbb R - \{5\}$), show $f(x)$ never equals it. Otherwise $f$ isn't even a function into $B$.<br>
+2. <strong>Preimage in domain:</strong> in the surjectivity proof, show your $x$ isn't an excluded point (like $x \ne 2$).<br>
+3. <strong>Verify, don't just solve:</strong> actually compute $f(x)$ with your $x$ and show it equals $y$.</p>
+</div>
+
+<h3>Finding $f^{-1}$</h3>
+<p>The surjectivity scratch work <em>is</em> the inverse: if solving $f(x) = y$ gives $x = g(y)$, then $f^{-1}(y) = g(y)$, with $f^{-1}: B \to A$. State the domain and codomain of $f^{-1}$.</p>
+<div class="box ex"><span class="label">Trick for $\frac{ax+b}{x-c}$</span>
+<p>Divide first: $\dfrac{5x+1}{x-2} = 5 + \dfrac{11}{x-2}$. Now it's obvious the output is never $5$, and injectivity is one line.</p>
+</div>
+
+<h3>Functions on $\mathbb R \times \mathbb R$ (CW1 #9)</h3>
+<p>$f(x, y) = (\ldots, \ldots)$ is a pair of equations. For injectivity, set the outputs equal, which gives two equations, and solve. For surjectivity, given $(u, v)$, solve the linear system for $(x, y)$. Remember that ordered pairs are equal iff both coordinates are equal.</p>
+
+<h3>Composition facts</h3>
+<div class="table-wrap">
+<table class="left">
+<tr><th>If…</th><th>then…</th><th>Proof idea</th></tr>
+<tr><td>$g \circ f$ injective</td><td>$f$ injective <span class="tag hot">CW2 #6</span></td><td>Apply $g$ to both sides of $f(a_1) = f(a_2)$.</td></tr>
+<tr><td>$g \circ f$ surjective</td><td>$g$ surjective <span class="tag hot">CW2 #7</span></td><td>For $c \in C$, the $a$ with $g(f(a)) = c$ gives $b = f(a)$.</td></tr>
+<tr><td>$f, g$ injective</td><td>$g \circ f$ injective</td><td>$g(f(a_1)) = g(f(a_2)) \Rightarrow f(a_1) = f(a_2) \Rightarrow a_1 = a_2$.</td></tr>
+<tr><td>$f, g$ surjective</td><td>$g \circ f$ surjective</td><td>Pull $c$ back through $g$, then through $f$.</td></tr>
+<tr><td>$f, g$ bijective</td><td>$g \circ f$ bijective, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$</td><td>Combine the two above.</td></tr>
+</table>
+</div>
+<p>Memory aid: for $g \circ f$, $f$ acts <em>first</em>. Injectivity passes to the <em>first</em> function and surjectivity passes to the <em>last</em> one.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="pf">
+<h2>Practice final: Classwork 1 + 2</h2>
+<p class="lede">Your instructor said the final will look like these. Do each one on paper <strong>before</strong> opening the solution, and write in full sentences.</p>
+<div data-progress="pf"><div class="progress"><div></div></div><span class="ptext" style="font-size:13px;color:var(--muted)"></span></div>
+
+<h3>Classwork 1</h3>
+
+<div class="problem" id="cw1-1">
+<div class="ptitle"><strong>CW1 #1: Subsets</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $A, B \subseteq U$. (a) Define $A \subseteq B$. (b) Describe a method for proving $A \subseteq B$. (c) Describe a method for proving $A \not\subseteq B$. (d) Let $A = \{n \in \mathbb Z \mid n = 11l \text{ for some integer } l\}$ and $B = \{m \in \mathbb Z \mid m = 33s \text{ for some integer } s\}$. Prove or disprove (i) $A \subseteq B$, (ii) $B \subseteq A$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> $A \subseteq B$ iff every element of $A$ is also an element of $B$; symbolically, $(\forall x \in U)[x \in A \to x \in B]$.</p>
+<p><strong>(b)</strong> <em>Element chasing:</em> let $x$ be an arbitrary element of $A$ and, using the definitions of $A$ and $B$, show that $x \in B$. Since $x$ was arbitrary, every element of $A$ is in $B$.</p>
+<p><strong>(c)</strong> Negating (a) gives $(\exists x \in U)[x \in A \wedge x \notin B]$. So exhibit one specific element $x$, verify $x \in A$, and verify $x \notin B$.</p>
+<p><strong>(d)(i) False.</strong> $11 = 11 \cdot 1 \in A$. If $11 \in B$, then $11 = 33s$ for some integer $s$, so $s = \tfrac13$, which is not an integer. So $11 \notin B$, and $A \not\subseteq B$.</p>
+<p class="proof"><strong>(d)(ii) True.</strong> Let $m \in B$. Then $m = 33s$ for some integer $s$, so $m = 11(3s)$. Since $3s$ is an integer, $m$ has the form $11l$ with $l = 3s$, so $m \in A$. Hence $B \subseteq A$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-2">
+<div class="ptitle"><strong>CW1 #2: Set equality</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">(a) State the Axiom of Extension. (b) Given sets $A$ and $B$, describe two methods for proving $A = B$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> A set is completely determined by its elements: two sets are equal if and only if they have exactly the same elements. $A = B \iff (\forall x)[x \in A \leftrightarrow x \in B]$.</p>
+<p><strong>(b)</strong> <em>Method 1 (double inclusion):</em> prove $A \subseteq B$ and $B \subseteq A$ by element chasing. Then every element of either set is in the other, so $A = B$ by the Axiom of Extension.<br>
+<em>Method 2 (chain of equivalences):</em> show $x \in A \iff \cdots \iff x \in B$ using definitions and logical equivalences. Each step must hold in both directions. Alternatively, transform one side into the other using known set identities.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-3">
+<div class="ptitle"><strong>CW1 #3: Distributive law</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Prove $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof (double inclusion).</strong><br>
+($\subseteq$) Let $x \in A \cap (B \cup C)$. Then $x \in A$ and $x \in B \cup C$, so $x \in B$ or $x \in C$.<br>
+&nbsp;&nbsp;<em>Case 1:</em> $x \in B$. Then $x \in A$ and $x \in B$, so $x \in A \cap B \subseteq (A \cap B) \cup (A \cap C)$.<br>
+&nbsp;&nbsp;<em>Case 2:</em> $x \in C$. Then $x \in A \cap C \subseteq (A \cap B) \cup (A \cap C)$.<br>
+In either case $x \in (A \cap B) \cup (A \cap C)$.<br>
+($\supseteq$) Let $x \in (A \cap B) \cup (A \cap C)$. Then $x \in A \cap B$ or $x \in A \cap C$.<br>
+&nbsp;&nbsp;<em>Case 1:</em> $x \in A \cap B$. Then $x \in A$ and $x \in B$. Since $x \in B$, $x \in B \cup C$. So $x \in A \cap (B \cup C)$.<br>
+&nbsp;&nbsp;<em>Case 2:</em> $x \in A \cap C$. Then $x \in A$ and $x \in C \subseteq B \cup C$. So $x \in A \cap (B \cup C)$.<br>
+Both inclusions hold, so the sets are equal by the Axiom of Extension. ∎</p>
+<p class="why">Faster version (method 2): $x \in A \cap (B \cup C) \iff x \in A \wedge (x \in B \vee x \in C) \iff (x \in A \wedge x \in B) \vee (x \in A \wedge x \in C)$ [distributive law of logic] $\iff x \in (A \cap B) \cup (A \cap C)$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-4">
+<div class="ptitle"><strong>CW1 #4: Disjoint sets</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $A = \{m \in \mathbb Z \mid m = 4l + 1 \text{ for some } l \in \mathbb Z\}$ and $B = \{n \in \mathbb Z \mid n = 4j - 1 \text{ for some } j \in \mathbb Z\}$. Prove that $A \cap B = \emptyset$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof (by contradiction).</strong> Suppose $A \cap B \ne \emptyset$. Then there is some integer $x \in A \cap B$. Since $x \in A$, $x = 4l + 1$ for some integer $l$. Since $x \in B$, $x = 4j - 1$ for some integer $j$. So $4l + 1 = 4j - 1$, which gives $4(j - l) = 2$, so $j - l = \tfrac12$. But $j - l$ is an integer (a difference of integers) and $\tfrac12$ is not, a contradiction. Hence $A \cap B = \emptyset$. ∎</p>
+<p class="why">Intuition: $A$ is the integers with remainder 1 mod 4, $B$ is those with remainder 3 mod 4, and by the uniqueness in the Quotient–Remainder Theorem no integer has both.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-5">
+<div class="ptitle"><strong>CW1 #5: Equal sets with different formulas</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $A = \{m \in \mathbb Z \mid m = 4l + 3 \text{ for some } l \in \mathbb Z\}$ and $B = \{n \in \mathbb Z \mid n = 4j - 1 \text{ for some } j \in \mathbb Z\}$. Prove that $A = B$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof.</strong> ($A \subseteq B$) Let $m \in A$, so $m = 4l + 3$ for some integer $l$. Then $m = 4l + 4 - 1 = 4(l + 1) - 1$. Let $j = l + 1$, an integer. Then $m = 4j - 1$, so $m \in B$.<br>
+($B \subseteq A$) Let $n \in B$, so $n = 4j - 1$ for some integer $j$. Then $n = 4j - 4 + 3 = 4(j - 1) + 3$. Let $l = j - 1$, an integer. Then $n = 4l + 3$, so $n \in A$.<br>
+Hence $A \subseteq B$ and $B \subseteq A$, so $A = B$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-6">
+<div class="ptitle"><strong>CW1 #6: Definition of a function</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $A$ and $B$ be sets. Define what we mean by a function $f$ <strong>from</strong> $A$ <strong>to</strong> $B$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p>A function $f$ from $A$ to $B$, written $f: A \to B$, is a relation from $A$ to $B$ (a subset of $A \times B$) such that (1) every element of $A$ is related to some element of $B$, and (2) no element of $A$ is related to more than one element of $B$. Equivalently, for every $a \in A$ there is a <strong>unique</strong> $b \in B$ with $(a, b) \in f$, written $f(a) = b$. $A$ is the domain and $B$ is the codomain.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-7">
+<div class="ptitle"><strong>CW1 #7: Injective / surjective / bijective</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $f: A \to B$. Define (a) injective, (b) surjective, (c) bijective.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> $f$ is injective (one-to-one) iff for all $x_1, x_2 \in A$, if $f(x_1) = f(x_2)$ then $x_1 = x_2$.</p>
+<p><strong>(b)</strong> $f$ is surjective (onto) iff for every $y \in B$ there exists $x \in A$ such that $f(x) = y$.</p>
+<p><strong>(c)</strong> $f$ is bijective iff it is both injective and surjective.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-8">
+<div class="ptitle"><strong>CW1 #8: Bijection and inverse of a rational function</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $f: \mathbb R - \{2\} \to \mathbb R - \{5\}$ be defined by $f(x) = \dfrac{5x + 1}{x - 2}$. Prove that $f$ is bijective and find $f^{-1}$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Well-defined.</strong> For $x \ne 2$, $f(x)$ is a real number. Suppose $f(x) = 5$. Then $5x + 1 = 5(x - 2) = 5x - 10$, so $1 = -10$, a contradiction. Hence $f(x) \in \mathbb R - \{5\}$ for every $x$ in the domain.</p>
+<p class="proof"><strong>Injective.</strong> Let $a, b \in \mathbb R - \{2\}$ with $f(a) = f(b)$. Then $\dfrac{5a+1}{a-2} = \dfrac{5b+1}{b-2}$. Cross-multiplying (both denominators are nonzero):
+$$(5a+1)(b-2) = (5b+1)(a-2)$$
+$$5ab - 10a + b - 2 = 5ab - 10b + a - 2$$
+$$11b = 11a \implies a = b.$$
+So $f$ is injective.</p>
+<p class="proof"><strong>Surjective.</strong> Let $y \in \mathbb R - \{5\}$. <em>(Scratch: $y(x - 2) = 5x + 1 \Rightarrow x(y - 5) = 2y + 1$.)</em> Let $x = \dfrac{2y + 1}{y - 5}$, which is a real number since $y \ne 5$. Also $x \ne 2$: if $\frac{2y+1}{y-5} = 2$ then $2y + 1 = 2y - 10$, so $1 = -10$, impossible. So $x \in \mathbb R - \{2\}$, and
+$$f(x) = \frac{5\cdot\frac{2y+1}{y-5} + 1}{\frac{2y+1}{y-5} - 2} = \frac{\frac{10y + 5 + y - 5}{y-5}}{\frac{2y + 1 - 2y + 10}{y-5}} = \frac{11y}{11} = y.$$
+So $f$ is surjective. Being injective and surjective, $f$ is bijective.</p>
+<p><strong>Inverse:</strong> $f^{-1}: \mathbb R - \{5\} \to \mathbb R - \{2\}$, $\quad f^{-1}(y) = \dfrac{2y + 1}{y - 5}$.</p>
+<p class="why">Shortcut: $f(x) = 5 + \frac{11}{x-2}$. This shows at a glance that $f(x) \ne 5$, and $\frac{11}{a-2} = \frac{11}{b-2} \Rightarrow a = b$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-9">
+<div class="ptitle"><strong>CW1 #9: Bijection on $\mathbb R \times \mathbb R$</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $f: \mathbb R \times \mathbb R \to \mathbb R \times \mathbb R$, $f(x, y) = (3x + y,\ 4x - y)$. Prove $f$ is bijective and find $f^{-1}$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Injective.</strong> Suppose $f(a, b) = f(c, d)$. Then $(3a + b, 4a - b) = (3c + d, 4c - d)$, so by equality of ordered pairs, $3a + b = 3c + d$ and $4a - b = 4c - d$. Adding the equations gives $7a = 7c$, so $a = c$. Substituting into the first, $b = d$. Hence $(a, b) = (c, d)$.</p>
+<p class="proof"><strong>Surjective.</strong> Let $(u, v) \in \mathbb R \times \mathbb R$. <em>(Scratch: solve $3x + y = u$, $4x - y = v$. Adding gives $7x = u + v$.)</em> Let $x = \dfrac{u + v}{7}$ and $y = \dfrac{4u - 3v}{7}$, both real. Then
+$$3x + y = \frac{3u + 3v + 4u - 3v}{7} = u, \qquad 4x - y = \frac{4u + 4v - 4u + 3v}{7} = v,$$
+so $f(x, y) = (u, v)$. Hence $f$ is surjective, so $f$ is bijective.</p>
+<p><strong>Inverse:</strong> $f^{-1}(u, v) = \left(\dfrac{u + v}{7},\ \dfrac{4u - 3v}{7}\right)$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-10">
+<div class="ptitle"><strong>CW1 #10: Proving $\exists!$</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $P(x)$ be a predicate with domain $U$. Describe a method for proving $(\exists! x \in U)[P(x)]$ and explain why it is valid.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>Method.</strong> (1) <em>Existence:</em> find a specific $a \in U$ and verify that $P(a)$ is true. (2) <em>Uniqueness:</em> suppose $x, y \in U$ both satisfy $P(x)$ and $P(y)$, and prove $x = y$. (Equivalently: suppose $P(x)$ and show $x = a$.)</p>
+<p><strong>Why it's valid.</strong> $(\exists! x)P(x)$ means $(\exists x)\big[P(x) \wedge (\forall y)(P(y) \to y = x)\big]$. It is false exactly when either no element satisfies $P$, or at least two <em>distinct</em> elements satisfy $P$. Step (1) shows the first case doesn't happen. Step (2) shows the second can't happen, because any two elements satisfying $P$ are equal. With both failure cases ruled out, exactly one element satisfies $P$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-11">
+<div class="ptitle"><strong>CW1 #11: The empty set</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $A$ be a set. Prove (a) $A \cap \emptyset = \emptyset$, (b) $A \times \emptyset = \emptyset$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>(a)</strong> Suppose, for contradiction, that $A \cap \emptyset \ne \emptyset$. Then there is some $x \in A \cap \emptyset$, so $x \in A$ and $x \in \emptyset$. But $\emptyset$ has no elements, a contradiction. So $A \cap \emptyset = \emptyset$. ∎</p>
+<p class="proof"><strong>(b)</strong> Suppose, for contradiction, that $A \times \emptyset \ne \emptyset$. Then there is some ordered pair $(a, b) \in A \times \emptyset$. By definition of the Cartesian product, $a \in A$ and $b \in \emptyset$. But $\emptyset$ has no elements, a contradiction. So $A \times \emptyset = \emptyset$. ∎</p>
+<p class="why">You could also use double inclusion: $\emptyset \subseteq S$ for every $S$ (vacuously), and $A \cap \emptyset \subseteq \emptyset$ because any element would have to lie in $\emptyset$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw1-12">
+<div class="ptitle"><strong>CW1 #12: Indexed union and Cartesian product</strong><span class="src">Classwork 1</span></div>
+<div class="stmt">Let $n \ge 1$ and $A, B_1, \ldots, B_n \subseteq U$. Prove $\displaystyle\bigcup_{i=1}^{n}(A \times B_i) = A \times \left(\bigcup_{i=1}^{n} B_i\right)$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof.</strong> Both sides are sets of ordered pairs.<br>
+($\subseteq$) Let $(x, y) \in \bigcup_{i=1}^{n}(A \times B_i)$. Then $(x, y) \in A \times B_j$ for some $j \in \{1, \dots, n\}$, so $x \in A$ and $y \in B_j$. Since $y \in B_j$, we have $y \in \bigcup_{i=1}^{n} B_i$. Therefore $(x, y) \in A \times \bigcup_{i=1}^{n} B_i$.<br>
+($\supseteq$) Let $(x, y) \in A \times \bigcup_{i=1}^{n} B_i$. Then $x \in A$ and $y \in \bigcup_{i=1}^{n} B_i$, so $y \in B_j$ for some $j \in \{1, \dots, n\}$. So $(x, y) \in A \times B_j$, and hence $(x, y) \in \bigcup_{i=1}^{n}(A \times B_i)$.<br>
+Both inclusions hold, so the sets are equal. ∎</p>
+</div></details>
+</div>
+
+<h3>Classwork 2</h3>
+
+<div class="problem" id="cw2-1">
+<div class="ptitle"><strong>CW2 #1: Computing a product</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">Let $A = \{a, b, c\}$ and $B = \{d, e, f\}$. Find $A \times B$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p>$A \times B = \{(a,d), (a,e), (a,f), (b,d), (b,e), (b,f), (c,d), (c,e), (c,f)\}$, which has $3 \cdot 3 = 9$ ordered pairs. Order matters inside each pair: first coordinate from $A$, second from $B$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw2-2">
+<div class="ptitle"><strong>CW2 #2: Cartesian product identities</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">Prove: (a) $A \times (B \cup C) = (A \times B) \cup (A \times C)$; (b) $A \times (B \cap C) = (A \times B) \cap (A \times C)$; (c) $(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)$; (d) $(A \times B) \cup (C \times D) \subseteq (A \cup C) \times (B \cup D)$, and give an example where equality fails.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>(a)</strong> For any ordered pair $(x, y)$:
+$(x,y) \in A \times (B \cup C) \iff x \in A \wedge (y \in B \vee y \in C)$<br>
+$\iff (x \in A \wedge y \in B) \vee (x \in A \wedge y \in C)$ (distributive law)<br>
+$\iff (x,y) \in A \times B \;\vee\; (x,y) \in A \times C \iff (x,y) \in (A \times B) \cup (A \times C).$<br>
+So the sets have the same elements and are equal. ∎</p>
+<p class="proof"><strong>(b)</strong> $(x,y) \in A \times (B \cap C) \iff x \in A \wedge y \in B \wedge y \in C$<br>
+$\iff (x \in A \wedge y \in B) \wedge (x \in A \wedge y \in C)$ (since $p \Leftrightarrow p \wedge p$, plus commutativity and associativity)<br>
+$\iff (x,y) \in (A \times B) \cap (A \times C)$. ∎</p>
+<p class="proof"><strong>(c)</strong> $(x,y) \in (A \times B) \cap (C \times D) \iff (x \in A \wedge y \in B) \wedge (x \in C \wedge y \in D)$<br>
+$\iff (x \in A \wedge x \in C) \wedge (y \in B \wedge y \in D)$ (rearranging $\wedge$)<br>
+$\iff x \in A \cap C \wedge y \in B \cap D \iff (x,y) \in (A \cap C) \times (B \cap D)$. ∎</p>
+<p class="proof"><strong>(d)</strong> Let $(x, y) \in (A \times B) \cup (C \times D)$.<br>
+&nbsp;&nbsp;<em>Case 1:</em> $(x,y) \in A \times B$. Then $x \in A \subseteq A \cup C$ and $y \in B \subseteq B \cup D$, so $(x,y) \in (A \cup C) \times (B \cup D)$.<br>
+&nbsp;&nbsp;<em>Case 2:</em> $(x,y) \in C \times D$. Then $x \in C \subseteq A \cup C$ and $y \in D \subseteq B \cup D$, so $(x,y) \in (A \cup C) \times (B \cup D)$.<br>
+So the inclusion holds. ∎</p>
+<p><strong>Counterexample to equality:</strong> $A = B = \{1\}$, $C = D = \{2\}$. Then $(A \times B) \cup (C \times D) = \{(1,1), (2,2)\}$, but $(A \cup C) \times (B \cup D) = \{1,2\} \times \{1,2\}$ contains $(1, 2)$, which is not in the left side.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw2-3">
+<div class="ptitle"><strong>CW2 #3: Power sets</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">Prove (a) $\mathscr P(A \cap B) = \mathscr P(A) \cap \mathscr P(B)$; (b) $\mathscr P(A) \cup \mathscr P(B) \subseteq \mathscr P(A \cup B)$, and give an example where equality fails.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>(a)</strong> ($\subseteq$) Let $X \in \mathscr P(A \cap B)$, so $X \subseteq A \cap B$. If $x \in X$, then $x \in A \cap B$, so $x \in A$. Thus $X \subseteq A$, and similarly $X \subseteq B$. So $X \in \mathscr P(A)$ and $X \in \mathscr P(B)$, which means $X \in \mathscr P(A) \cap \mathscr P(B)$.<br>
+($\supseteq$) Let $X \in \mathscr P(A) \cap \mathscr P(B)$, so $X \subseteq A$ and $X \subseteq B$. If $x \in X$, then $x \in A$ and $x \in B$, so $x \in A \cap B$. Thus $X \subseteq A \cap B$, so $X \in \mathscr P(A \cap B)$.<br>
+Hence the sets are equal. ∎</p>
+<p class="proof"><strong>(b)</strong> Let $X \in \mathscr P(A) \cup \mathscr P(B)$. Then $X \subseteq A$ or $X \subseteq B$.<br>
+&nbsp;&nbsp;<em>Case 1:</em> $X \subseteq A$. Every $x \in X$ is in $A$, hence in $A \cup B$. So $X \subseteq A \cup B$.<br>
+&nbsp;&nbsp;<em>Case 2:</em> $X \subseteq B$. Similarly, $X \subseteq A \cup B$.<br>
+Either way $X \in \mathscr P(A \cup B)$. ∎</p>
+<p><strong>Counterexample to equality:</strong> $A = \{1\}$, $B = \{2\}$. Then $\{1, 2\} \in \mathscr P(A \cup B)$, but $\mathscr P(A) = \{\emptyset, \{1\}\}$ and $\mathscr P(B) = \{\emptyset, \{2\}\}$, so $\{1, 2\} \notin \mathscr P(A) \cup \mathscr P(B)$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw2-4">
+<div class="ptitle"><strong>CW2 #4: De Morgan for infinitely many sets</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">Let $A_1, A_2, A_3, \ldots \subseteq U$. Prove $\left(\displaystyle\bigcap_{i=1}^{\infty} A_i\right)^c = \displaystyle\bigcup_{i=1}^{\infty} A_i^c$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof.</strong> For $x \in U$:
+$$x \in \Big(\bigcap_{i=1}^{\infty} A_i\Big)^c \iff x \notin \bigcap_{i=1}^{\infty} A_i \iff \sim\big[(\forall i \ge 1)\, x \in A_i\big]$$
+$$\iff (\exists i \ge 1)\, x \notin A_i \iff (\exists i \ge 1)\, x \in A_i^c \iff x \in \bigcup_{i=1}^{\infty} A_i^c.$$
+The third step is the negation rule for a universal statement. So the two sets have the same elements. ∎</p>
+<p class="why">Double-inclusion version: if $x \notin \bigcap A_i$, then $x$ misses some $A_j$, so $x \in A_j^c \subseteq \bigcup A_i^c$. Conversely, if $x \in A_j^c$ for some $j$, then $x \notin A_j$, so $x$ can't be in every $A_i$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw2-5">
+<div class="ptitle"><strong>CW2 #5: Primes greater than 3</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">Prove that every prime $p &gt; 3$ can be written as $6q + 1$ or $6q + 5$ for some integer $q$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof.</strong> Let $p$ be a prime with $p &gt; 3$. By the Quotient–Remainder Theorem with $d = 6$, $p = 6q + r$ for some integers $q$ and $r$ with $0 \le r \le 5$. We rule out $r = 0, 2, 3, 4$.<br>
+&nbsp;&nbsp;$r = 0$: $p = 6q = 2(3q)$, so $2 \mid p$.<br>
+&nbsp;&nbsp;$r = 2$: $p = 6q + 2 = 2(3q + 1)$, so $2 \mid p$.<br>
+&nbsp;&nbsp;$r = 4$: $p = 6q + 4 = 2(3q + 2)$, so $2 \mid p$.<br>
+&nbsp;&nbsp;$r = 3$: $p = 6q + 3 = 3(2q + 1)$, so $3 \mid p$.<br>
+In the first three cases, $2$ is a divisor of $p$ with $1 &lt; 2 &lt; p$ (since $p &gt; 3$), so $p$ isn't prime. In the last case, $3$ is a divisor with $1 &lt; 3 &lt; p$, so again $p$ isn't prime. Each case contradicts the primality of $p$. Therefore $r = 1$ or $r = 5$, that is, $p = 6q + 1$ or $p = 6q + 5$. ∎</p>
+<p class="why">Why "$p &gt; 3$" matters: $2 = 6\cdot0 + 2$ and $3 = 6\cdot0 + 3$ are prime, and they're exactly the cases where the divisor 2 or 3 equals $p$ itself.</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw2-6">
+<div class="ptitle"><strong>CW2 #6: $g \circ f$ one-to-one ⇒ $f$ one-to-one</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">Let $f: A \to B$, $g: B \to C$. Prove: if $g \circ f$ is one-to-one, then $f$ is one-to-one.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof.</strong> Suppose $g \circ f$ is one-to-one. Let $a_1, a_2 \in A$ with $f(a_1) = f(a_2)$. Since $g$ is a function, it sends equal inputs to equal outputs, so $g(f(a_1)) = g(f(a_2))$, i.e., $(g \circ f)(a_1) = (g \circ f)(a_2)$. Because $g \circ f$ is one-to-one, $a_1 = a_2$. Hence $f$ is one-to-one. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw2-7">
+<div class="ptitle"><strong>CW2 #7: $g \circ f$ onto ⇒ $g$ onto</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">Let $f: A \to B$, $g: B \to C$. Prove: if $g \circ f$ is onto, then $g$ is onto.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof.</strong> Suppose $g \circ f$ is onto. Let $c \in C$ be arbitrary. Since $g \circ f: A \to C$ is onto, there exists $a \in A$ with $(g \circ f)(a) = c$, i.e., $g(f(a)) = c$. Let $b = f(a)$. Then $b \in B$ because $f: A \to B$, and $g(b) = c$. So every $c \in C$ has a preimage under $g$, and $g$ is onto. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="cw2-8">
+<div class="ptitle"><strong>CW2 #8: Strong induction on a recurrence</strong><span class="src">Classwork 2</span></div>
+<div class="stmt">$a_0 = 12$, $a_1 = 29$, $a_n = 5a_{n-1} - 6a_{n-2}$ for $n \ge 2$. Prove $a_n = 5 \cdot 3^n + 7 \cdot 2^n$ for every integer $n \ge 0$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Proof (strong induction).</strong> Let $P(n)$ be "$a_n = 5 \cdot 3^n + 7 \cdot 2^n$."<br>
+<strong>Basis.</strong> $n = 0$: $5 \cdot 1 + 7 \cdot 1 = 12 = a_0$. ✓ $\quad n = 1$: $5 \cdot 3 + 7 \cdot 2 = 15 + 14 = 29 = a_1$. ✓<br>
+<strong>Inductive hypothesis.</strong> Let $k \ge 1$ be an integer and suppose $a_i = 5 \cdot 3^i + 7 \cdot 2^i$ for all integers $i$ with $0 \le i \le k$.<br>
+<strong>Inductive step.</strong> We show $a_{k+1} = 5 \cdot 3^{k+1} + 7 \cdot 2^{k+1}$. Since $k + 1 \ge 2$, the recurrence gives $a_{k+1} = 5a_k - 6a_{k-1}$. Because $0 \le k - 1 &lt; k \le k$, the IH applies to both $a_k$ and $a_{k-1}$:
+$$\begin{aligned}
+a_{k+1} &amp;= 5\big(5 \cdot 3^k + 7 \cdot 2^k\big) - 6\big(5 \cdot 3^{k-1} + 7 \cdot 2^{k-1}\big)\\
+&amp;= 25 \cdot 3^k + 35 \cdot 2^k - 30 \cdot 3^{k-1} - 42 \cdot 2^{k-1}\\
+&amp;= 25 \cdot 3^k + 35 \cdot 2^k - 10 \cdot 3^{k} - 21 \cdot 2^{k} \qquad (30 \cdot 3^{k-1} = 10\cdot 3^k,\ 42 \cdot 2^{k-1} = 21 \cdot 2^k)\\
+&amp;= 15 \cdot 3^k + 14 \cdot 2^k = 5 \cdot 3^{k+1} + 7 \cdot 2^{k+1}.
+\end{aligned}$$
+So $P(k+1)$ holds. By strong induction, $a_n = 5 \cdot 3^n + 7 \cdot 2^n$ for all $n \ge 0$. ∎</p>
+</div></details>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="extra">
+<h2>More final-style problems</h2>
+<p class="lede">New problems written in the same style as the practice final, so you can test yourself on something you haven't seen yet.</p>
+
+<div class="problem" id="ex-1">
+<div class="ptitle"><strong>Extra 1: Set difference with a product</strong><span class="src">like CW2 #2</span></div>
+<div class="stmt">Prove $A \times (B - C) = (A \times B) - (A \times C)$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">$(x,y) \in A \times (B - C) \iff x \in A \wedge y \in B \wedge y \notin C$.<br>
+$(x,y) \in (A \times B) - (A \times C) \iff (x \in A \wedge y \in B) \wedge \sim(x \in A \wedge y \in C) \iff (x \in A \wedge y \in B) \wedge (x \notin A \vee y \notin C)$.<br>
+Since $x \in A$ is already given, the case $x \notin A$ is impossible: $p \wedge (\sim p \vee r) \Leftrightarrow p \wedge r$. So this is $\iff x \in A \wedge y \in B \wedge y \notin C$, the same condition. Hence the sets are equal. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-2">
+<div class="ptitle"><strong>Extra 2: Symmetric difference</strong><span class="src">like CW1 #3</span></div>
+<div class="stmt">Prove $(A - B) \cup (B - A) = (A \cup B) - (A \cap B)$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">($\subseteq$) Let $x \in (A - B) \cup (B - A)$. <em>Case 1:</em> $x \in A - B$, so $x \in A$ and $x \notin B$. Then $x \in A \cup B$, and $x \notin A \cap B$ since $x \notin B$. <em>Case 2:</em> $x \in B - A$ works the same way. Either way $x \in (A \cup B) - (A \cap B)$.<br>
+($\supseteq$) Let $x \in A \cup B$ with $x \notin A \cap B$. <em>Case 1:</em> $x \in A$. Since $x \notin A \cap B$, $x \notin B$, so $x \in A - B$. <em>Case 2:</em> $x \in B$. Then similarly $x \notin A$, so $x \in B - A$. Either way $x$ is in the left side. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-3">
+<div class="ptitle"><strong>Extra 3: Power set and subsets</strong><span class="src">like CW2 #3</span></div>
+<div class="stmt">Prove: $A \subseteq B$ if and only if $\mathscr P(A) \subseteq \mathscr P(B)$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">(⇒) Suppose $A \subseteq B$ and let $X \in \mathscr P(A)$, so $X \subseteq A$. For $x \in X$: $x \in A$, so $x \in B$. Thus $X \subseteq B$, i.e., $X \in \mathscr P(B)$.<br>
+(⇐) Suppose $\mathscr P(A) \subseteq \mathscr P(B)$. Since $A \subseteq A$, $A \in \mathscr P(A) \subseteq \mathscr P(B)$, so $A \in \mathscr P(B)$, which means $A \subseteq B$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-4">
+<div class="ptitle"><strong>Extra 4: Another rational-function bijection</strong><span class="src">like CW1 #8</span></div>
+<div class="stmt">Let $f: \mathbb R - \{3\} \to \mathbb R - \{2\}$, $f(x) = \dfrac{2x + 1}{x - 3}$. Prove $f$ is bijective and find $f^{-1}$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Well-defined:</strong> $f(x) = 2$ would mean $2x + 1 = 2x - 6$, i.e., $1 = -6$. Impossible.<br>
+<strong>Injective:</strong> $(2a+1)(b-3) = (2b+1)(a-3) \Rightarrow 2ab - 6a + b - 3 = 2ab - 6b + a - 3 \Rightarrow 7b = 7a \Rightarrow a = b$.<br>
+<strong>Surjective:</strong> given $y \ne 2$, let $x = \dfrac{3y + 1}{y - 2}$. Then $x \ne 3$ (else $3y + 1 = 3y - 6$), and
+$f(x) = \dfrac{2(3y+1) + (y-2)}{(3y+1) - 3(y-2)} = \dfrac{7y}{7} = y$.<br>
+<strong>Inverse:</strong> $f^{-1}: \mathbb R - \{2\} \to \mathbb R - \{3\}$, $f^{-1}(y) = \dfrac{3y + 1}{y - 2}$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-5">
+<div class="ptitle"><strong>Extra 5: Another plane bijection</strong><span class="src">like CW1 #9</span></div>
+<div class="stmt">Let $f(x, y) = (x + 2y,\ 2x - y)$ on $\mathbb R \times \mathbb R$. Prove $f$ is bijective and find $f^{-1}$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Injective:</strong> $a + 2b = c + 2d$ and $2a - b = 2c - d$. Doubling the second and adding: $5a = 5c$, so $a = c$, and then $b = d$.<br>
+<strong>Surjective:</strong> given $(u, v)$, let $x = \dfrac{u + 2v}{5}$, $y = \dfrac{2u - v}{5}$. Then $x + 2y = \frac{u + 2v + 4u - 2v}{5} = u$ and $2x - y = \frac{2u + 4v - 2u + v}{5} = v$.<br>
+<strong>Inverse:</strong> $f^{-1}(u, v) = \left(\frac{u + 2v}{5}, \frac{2u - v}{5}\right)$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-6">
+<div class="ptitle"><strong>Extra 6: Composition with an onto map</strong><span class="src">like CW2 #6–7</span></div>
+<div class="stmt">Let $f: A \to B$, $g: B \to C$. Prove: if $g \circ f$ is one-to-one and $f$ is onto, then $g$ is one-to-one.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Let $b_1, b_2 \in B$ with $g(b_1) = g(b_2)$. Since $f$ is onto, $b_1 = f(a_1)$ and $b_2 = f(a_2)$ for some $a_1, a_2 \in A$. Then $(g \circ f)(a_1) = g(b_1) = g(b_2) = (g \circ f)(a_2)$, so $a_1 = a_2$ because $g \circ f$ is one-to-one. Hence $b_1 = f(a_1) = f(a_2) = b_2$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-7">
+<div class="ptitle"><strong>Extra 7: Composition preserves injectivity</strong><span class="src">composition</span></div>
+<div class="stmt">Prove: if $f: A \to B$ and $g: B \to C$ are both one-to-one, then $g \circ f$ is one-to-one.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Suppose $(g \circ f)(a_1) = (g \circ f)(a_2)$, i.e., $g(f(a_1)) = g(f(a_2))$. Since $g$ is one-to-one, $f(a_1) = f(a_2)$. Since $f$ is one-to-one, $a_1 = a_2$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-8">
+<div class="ptitle"><strong>Extra 8: Quotient–remainder cases</strong><span class="src">like CW2 #5</span></div>
+<div class="stmt">Prove that every odd integer $n$ can be written as $4q + 1$ or $4q + 3$, and that $n^2 = 8m + 1$ for some integer $m$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">By the Quotient–Remainder Theorem, $n = 4q + r$ with $r \in \{0,1,2,3\}$. If $r = 0$ or $2$, then $n = 2(2q)$ or $2(2q + 1)$ is even, a contradiction. So $n = 4q + 1$ or $4q + 3$.<br>
+If $n = 4q + 1$: $n^2 = 16q^2 + 8q + 1 = 8(2q^2 + q) + 1$.<br>
+If $n = 4q + 3$: $n^2 = 16q^2 + 24q + 9 = 8(2q^2 + 3q + 1) + 1$.<br>
+In both cases $n^2 = 8m + 1$ with $m$ an integer. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-9">
+<div class="ptitle"><strong>Extra 9: Strong induction</strong><span class="src">like CW2 #8</span></div>
+<div class="stmt">$b_0 = 2$, $b_1 = 5$, $b_n = 5b_{n-1} - 6b_{n-2}$ for $n \ge 2$. Prove $b_n = 2^n + 3^n$ for all $n \ge 0$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Basis:</strong> $2^0 + 3^0 = 2$ ✓, $2 + 3 = 5$ ✓.<br>
+<strong>IH:</strong> for some $k \ge 1$, $b_i = 2^i + 3^i$ for all $0 \le i \le k$.<br>
+<strong>Step:</strong> $b_{k+1} = 5(2^k + 3^k) - 6(2^{k-1} + 3^{k-1}) = 5\cdot2^k - 3\cdot 2^k + 5\cdot3^k - 2\cdot3^k = 2\cdot2^k + 3\cdot3^k = 2^{k+1} + 3^{k+1}$.<br>
+By strong induction, the formula holds for all $n \ge 0$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-10">
+<div class="ptitle"><strong>Extra 10: Unique existence</strong><span class="src">like CW1 #10</span></div>
+<div class="stmt">Prove $(\exists! x \in \mathbb R)[3x - 7 = 5]$, and prove $(\exists! x \in \mathbb Z)[x^2 = 4]$ is false.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Existence:</strong> $x = 4$ gives $12 - 7 = 5$. <strong>Uniqueness:</strong> if $3a - 7 = 5$ and $3b - 7 = 5$, then $3a = 3b$, so $a = b$. ∎</p>
+<p>The second is false: both $2$ and $-2$ satisfy $x^2 = 4$, and $2 \ne -2$. That's two distinct solutions.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ex-11">
+<div class="ptitle"><strong>Extra 11: Indexed intersection</strong><span class="src">like CW1 #12</span></div>
+<div class="stmt">Prove $\displaystyle\bigcap_{i=1}^{n}(A \cup B_i) = A \cup \bigcap_{i=1}^{n} B_i$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">($\supseteq$) If $x \in A$, then $x \in A \cup B_i$ for every $i$. If $x \in B_i$ for every $i$, then again $x \in A \cup B_i$ for every $i$.<br>
+($\subseteq$) Let $x \in A \cup B_i$ for every $i$. If $x \in A$, done. If $x \notin A$, then for each $i$, $x \in A \cup B_i$ forces $x \in B_i$ (elimination). So $x \in \bigcap B_i$. Either way $x \in A \cup \bigcap B_i$. ∎</p>
+</div></details>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="mock2">
+<h2>Mock Test 2</h2>
+<p class="lede">Proof methods, number theory, and induction. All of these could show up on the final.</p>
+
+<div class="problem" id="m2-1">
+<div class="ptitle"><strong>#1: Existence</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">Prove: there exists an integer $n$ such that $5n^2 - 4n + 6$ is prime.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Let $n = 1$. Then $5(1)^2 - 4(1) + 6 = 7$, which is prime. So such an integer exists. ∎</p>
+<p class="why">Constructive existence: one example is a complete proof. (Note that $n = 0$ gives $6$, which isn't prime.)</p>
+</div></details>
+</div>
+
+<div class="problem" id="m2-2">
+<div class="ptitle"><strong>#2: Exhaustion</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">Prove: for all integers $n$, if $1 \le n \le 5$, then $n^2 - n + 11$ is prime.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">The integers with $1 \le n \le 5$ are $1, 2, 3, 4, 5$. Check each:</p>
+<table><tr><th>$n$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>$n^2 - n + 11$</th><td>11</td><td>13</td><td>17</td><td>23</td><td>31</td></tr></table>
+<p>Each value is prime, so the statement holds by exhaustion. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="m2-3">
+<div class="ptitle"><strong>#3: Congruence</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">Prove: if $a \equiv b \pmod m$, then $a^2 \equiv b^2 \pmod m$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Suppose $a \equiv b \pmod m$, so $a - b = mk$ for some integer $k$. Then $a^2 - b^2 = (a - b)(a + b) = m[k(a + b)]$, and $k(a + b)$ is an integer. So $m \mid (a^2 - b^2)$, i.e., $a^2 \equiv b^2 \pmod m$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="m2-4">
+<div class="ptitle"><strong>#4: Rational sum</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">Prove: if $r$ and $s$ are rational, then $r + s$ is rational.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Let $r = a/b$ and $s = c/d$ with $a, b, c, d \in \mathbb Z$ and $b, d \ne 0$. Then $r + s = \dfrac{ad + bc}{bd}$. Here $ad + bc$ and $bd$ are integers (closure), and $bd \ne 0$ by the zero product property. So $r + s$ is rational. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="m2-5">
+<div class="ptitle"><strong>#5: Parity by cases</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">Prove: for all $n \in \mathbb Z$, $n^2 - 3n + 3$ is odd.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Let $n$ be an integer. <em>Case 1:</em> $n$ is even, $n = 2k$. Then $n^2 - 3n + 3 = 4k^2 - 6k + 3 = 2(2k^2 - 3k + 1) + 1$, which is odd.<br>
+<em>Case 2:</em> $n$ is odd, $n = 2k + 1$. Then $n^2 - 3n + 3 = 4k^2 + 4k + 1 - 6k - 3 + 3 = 4k^2 - 2k + 1 = 2(2k^2 - k) + 1$, which is odd.<br>
+Every integer is even or odd, so the statement holds for all $n$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="m2-6">
+<div class="ptitle"><strong>#6: Divisibility</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">Let $a, b \in \mathbb Z$. Prove: if $a \mid b$, then $a^2 \mid b^2$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Suppose $a \mid b$, so $b = ak$ for some integer $k$. Then $b^2 = a^2k^2 = a^2(k^2)$, and $k^2$ is an integer. Hence $a^2 \mid b^2$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="m2-7">
+<div class="ptitle"><strong>#7: Induction (divisibility)</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">Prove by induction that $24 \mid (25^n - 1)$ for all integers $n \ge 1$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Basis.</strong> $n = 1$: $25 - 1 = 24 = 24 \cdot 1$, so $24 \mid 24$. ✓<br>
+<strong>IH.</strong> Let $k \ge 1$ be an integer and suppose $24 \mid (25^k - 1)$, i.e., $25^k - 1 = 24m$ for some integer $m$.<br>
+<strong>Step.</strong> We show $24 \mid (25^{k+1} - 1)$. From the IH, $25^k = 24m + 1$. So
+$$25^{k+1} - 1 = 25 \cdot 25^k - 1 = 25(24m + 1) - 1 = 24\cdot 25m + 24 = 24(25m + 1).$$
+Since $25m + 1$ is an integer, $24 \mid (25^{k+1} - 1)$.<br>
+By mathematical induction, $24 \mid (25^n - 1)$ for all $n \ge 1$. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="m2-8">
+<div class="ptitle"><strong>#8: Strong induction, three-term recurrence</strong><span class="src">Mock Test 2</span></div>
+<div class="stmt">$a_0 = 1$, $a_1 = 3$, $a_2 = 33$, $a_n = 7a_{n-1} - 8a_{n-2} - 16a_{n-3}$ for $n \ge 3$. Prove $a_n = (-1)^n + n4^n$ for all $n \ge 0$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>Basis</strong> (three cases, because the recurrence looks back three terms): $n = 0$: $1 + 0 = 1$ ✓. $n = 1$: $-1 + 4 = 3$ ✓. $n = 2$: $1 + 2 \cdot 16 = 33$ ✓.<br>
+<strong>IH.</strong> Let $k \ge 2$ and suppose $a_i = (-1)^i + i4^i$ for all $0 \le i \le k$.<br>
+<strong>Step.</strong> Since $k + 1 \ge 3$, $a_{k+1} = 7a_k - 8a_{k-1} - 16a_{k-2}$, and $k, k-1, k-2 \in [0, k]$. Handle the two parts separately.<br>
+<em>$(-1)$ part:</em> $7(-1)^k - 8(-1)^{k-1} - 16(-1)^{k-2} = (-1)^{k+1}\big[7(-1) - 8(1) - 16(-1)\big] = (-1)^{k+1}(1)$, using $(-1)^k = (-1)^{k+1}(-1)$, $(-1)^{k-1} = (-1)^{k+1}$, and $(-1)^{k-2} = (-1)^{k+1}(-1)$.<br>
+<em>$n4^n$ part:</em>
+$$7k4^k - 8(k-1)4^{k-1} - 16(k-2)4^{k-2} = 4^{k-2}\big[112k - 32(k - 1) - 16(k - 2)\big] = 4^{k-2}(64k + 64) = (k+1)4^{k+1}.$$
+Adding the two parts: $a_{k+1} = (-1)^{k+1} + (k+1)4^{k+1}$. ✓<br>
+By strong induction, the formula holds for all $n \ge 0$. ∎</p>
+</div></details>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="test1">
+<h2>Test 1 review (PS 1–3)</h2>
+<p class="lede">I couldn't find a Test 1 file in your folder. Test 1 (Sept 30) covered logic, arguments, and quantifiers, which are exactly Problem Sets 1–3, so here they are fully worked.</p>
+
+<h3>Problem Set 1: truth tables</h3>
+<div class="problem" id="ps1-1">
+<div class="ptitle"><strong>PS1 #1: Simplification, Modus Ponens, Modus Tollens</strong><span class="src">Problem Set 1</span></div>
+<div class="stmt">Verify with truth tables: (a) $(p \wedge q) \Rightarrow p$; (b) $[(p \to q) \wedge p] \Rightarrow q$; (c) $[(p \to q) \wedge \sim q] \Rightarrow \sim p$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<div class="table-wrap"><table>
+<tr><th>$p$</th><th>$q$</th><th>$p \to q$</th><th>$(p \wedge q) \to p$</th><th>$[(p \to q) \wedge p] \to q$</th><th>$[(p \to q) \wedge \sim q] \to \sim p$</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td class="hl">T</td><td class="hl">T</td><td class="hl">T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td class="hl">T</td><td class="hl">T</td><td class="hl">T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td class="hl">T</td><td class="hl">T</td><td class="hl">T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td class="hl">T</td><td class="hl">T</td><td class="hl">T</td></tr>
+</table></div>
+<p>Each conditional is true in every row, so each is a tautology, which means each logical implication holds. ($(p \wedge q) \Rightarrow q$ works the same way.) For (b), the only row where both premises are true is row 1, and there $q$ is true. For (c), the only such row is row 4, and there $\sim p$ is true.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps1-2">
+<div class="ptitle"><strong>PS1 #2–3: De Morgan</strong><span class="src">Problem Set 1</span></div>
+<div class="stmt">Verify $\sim(p \wedge q) \Leftrightarrow \sim p \vee \sim q$, $\sim(p \vee q) \Leftrightarrow \sim p \wedge \sim q$, and $[(p \wedge \sim q) \vee (\sim p \wedge q) \vee (\sim p \wedge \sim q)] \Leftrightarrow \sim p \vee \sim q$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<div class="table-wrap"><table>
+<tr><th>$p$</th><th>$q$</th><th>$\sim(p \wedge q)$</th><th>$\sim p \vee \sim q$</th><th>$\sim(p \vee q)$</th><th>$\sim p \wedge \sim q$</th><th>$(p\wedge\sim q)\vee(\sim p\wedge q)\vee(\sim p\wedge\sim q)$</th></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+</table></div>
+<p>Columns 3 and 4 match, columns 5 and 6 match, and column 7 matches column 4. So all three equivalences hold.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps1-4">
+<div class="ptitle"><strong>PS1 #4–5: Conditional and biconditional equivalences</strong><span class="src">Problem Set 1</span></div>
+<div class="stmt">Verify (a) $p \to q \Leftrightarrow \sim q \to \sim p$; (b) $\sim p \to \sim q \Leftrightarrow q \to p$; (c) $p \to q \Leftrightarrow \sim p \vee q$; and $\sim(p \leftrightarrow q) \Leftrightarrow p \oplus q \Leftrightarrow (p \wedge \sim q) \vee (\sim p \wedge q)$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<div class="table-wrap"><table>
+<tr><th>$p$</th><th>$q$</th><th>$p \to q$</th><th>$\sim q \to \sim p$</th><th>$\sim p \vee q$</th><th>$\sim p \to \sim q$</th><th>$q \to p$</th><th>$\sim(p \leftrightarrow q)$</th><th>$p \oplus q$</th><th>$(p\wedge\sim q)\vee(\sim p\wedge q)$</th></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+</table></div>
+<p>The column groups $\{3, 4, 5\}$, $\{6, 7\}$, and $\{8, 9, 10\}$ each match row by row, so each equivalence holds.</p>
+</div></details>
+</div>
+
+<h3>Problem Set 2: arguments</h3>
+<div class="problem" id="ps2-1">
+<div class="ptitle"><strong>PS2 #1</strong><span class="src">Problem Set 2</span></div>
+<div class="stmt">$p \to q$, $r \to \sim q$, $r$ $\therefore \sim p$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<table class="steps"><tr><td>1.</td><td>$p \to q$</td><td>premise</td></tr><tr><td>2.</td><td>$r \to \sim q$</td><td>premise</td></tr><tr><td>3.</td><td>$r$</td><td>premise</td></tr><tr><td>4.</td><td>$\sim q$</td><td>Modus Ponens 2, 3</td></tr><tr><td>5.</td><td>$\sim p$</td><td>Modus Tollens 1, 4</td></tr></table>
+</div></details>
+</div>
+
+<div class="problem" id="ps2-2">
+<div class="ptitle"><strong>PS2 #2</strong><span class="src">Problem Set 2</span></div>
+<div class="stmt">$p \to (q \to r)$, $p \vee s$, $t \to q$, $\sim s$ $\therefore \sim r \to \sim t$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<table class="steps"><tr><td>1.</td><td>$p \to (q \to r)$</td><td>premise</td></tr><tr><td>2.</td><td>$p \vee s$</td><td>premise</td></tr><tr><td>3.</td><td>$t \to q$</td><td>premise</td></tr><tr><td>4.</td><td>$\sim s$</td><td>premise</td></tr><tr><td>5.</td><td>$p$</td><td>Elimination 2, 4</td></tr><tr><td>6.</td><td>$q \to r$</td><td>Modus Ponens 1, 5</td></tr><tr><td>7.</td><td>$t \to r$</td><td>Hypothetical syllogism 3, 6</td></tr><tr><td>8.</td><td>$\sim r \to \sim t$</td><td>Contrapositive of 7</td></tr></table>
+</div></details>
+</div>
+
+<div class="problem" id="ps2-3">
+<div class="ptitle"><strong>PS2 #3: The chess argument</strong><span class="src">Problem Set 2</span></div>
+<div class="stmt">Symbolize and prove: "If the king does not castle and the pawn advances, then either the bishop is blocked or the rook is pinned. If the king does not castle then if the bishop is blocked, then the game is a draw. Either the king castles or if the rook is pinned, then the exchange is lost. The king does not castle and the pawn advances. Therefore, either the game is a draw or the exchange is lost."</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(a)</strong> $(\sim K \wedge P) \to (B \vee R)$; $\ \sim K \to (B \to D)$; $\ K \vee (R \to E)$; $\ \sim K \wedge P$; $\ \therefore D \vee E$.</p>
+<table class="steps"><tr><td>1–4.</td><td>the four premises</td><td>premise</td></tr><tr><td>5.</td><td>$\sim K$</td><td>Simplification 4</td></tr><tr><td>6.</td><td>$B \vee R$</td><td>Modus Ponens 1, 4</td></tr><tr><td>7.</td><td>$B \to D$</td><td>Modus Ponens 2, 5</td></tr><tr><td>8.</td><td>$R \to E$</td><td>Elimination 3, 5</td></tr><tr><td>9.</td><td>$D \vee E$</td><td>Constructive dilemma 7, 8, 6</td></tr></table>
+</div></details>
+</div>
+
+<div class="problem" id="ps2-4">
+<div class="ptitle"><strong>PS2 #4–5: Invalid arguments</strong><span class="src">Problem Set 2</span></div>
+<div class="stmt">Show invalid: (i) $p \to r$, $q \to r$ $\therefore p \to q$. (ii) $p \to r$, $q \to s$, $r \vee q$ $\therefore p \vee s$. (iii) The Senator argument: $V \to O$, $E \to O$ $\therefore V \to E$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(i)</strong> $p = T$, $q = F$, $r = T$: $p \to r = T$, $q \to r = T$, but $p \to q = T \to F = F$.</p>
+<p><strong>(ii)</strong> $p = F$, $q = F$, $r = T$, $s = F$: $p \to r = T$, $q \to s = T$, $r \vee q = T$, but $p \vee s = F$.</p>
+<p><strong>(iii)</strong> $V = T$, $O = T$, $E = F$: $V \to O = T$, $E \to O = T$, but $V \to E = F$. Both premises are true and the conclusion is false, so the argument is invalid. (It's really a converse error in disguise.)</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps2-6">
+<div class="ptitle"><strong>PS2 #6: Formal proof by contradiction</strong><span class="src">Problem Set 2</span></div>
+<div class="stmt">$(p \to q) \wedge (r \to s)$, $(s \wedge q) \to \sim t$, $t$ $\therefore \sim p \vee \sim r$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<table class="steps">
+<tr><td>1.</td><td>$(p \to q) \wedge (r \to s)$</td><td>premise</td></tr>
+<tr><td>2.</td><td>$(s \wedge q) \to \sim t$</td><td>premise</td></tr>
+<tr><td>3.</td><td>$t$</td><td>premise</td></tr>
+<tr><td>4.</td><td>$\sim(\sim p \vee \sim r)$</td><td>assumption for contradiction</td></tr>
+<tr><td>5.</td><td>$p \wedge r$</td><td>De Morgan, double negation 4</td></tr>
+<tr><td>6.</td><td>$p$, $r$</td><td>Simplification 5</td></tr>
+<tr><td>7.</td><td>$p \to q$, $r \to s$</td><td>Simplification 1</td></tr>
+<tr><td>8.</td><td>$q$, $s$</td><td>Modus Ponens 6, 7</td></tr>
+<tr><td>9.</td><td>$s \wedge q$</td><td>Conjunction 8</td></tr>
+<tr><td>10.</td><td>$\sim t$</td><td>Modus Ponens 2, 9</td></tr>
+<tr><td>11.</td><td>$t \wedge \sim t$</td><td>Conjunction 3, 10 (contradiction)</td></tr>
+<tr><td>12.</td><td>$\sim p \vee \sim r$</td><td>Contradiction rule 4–11</td></tr>
+</table>
+</div></details>
+</div>
+
+<div class="problem" id="ps2-7">
+<div class="ptitle"><strong>PS2 #7–8: Deduction method</strong><span class="src">Problem Set 2</span></div>
+<div class="stmt">(7) $p \to (q \vee r)$, $q \to s$, $r \to t$ $\therefore p \to (s \vee t)$. (8) $p \to (q \to r)$, $p \vee \sim s$, $q$ $\therefore s \to r$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(7)</strong></p>
+<table class="steps"><tr><td>1–3.</td><td>premises</td><td></td></tr><tr><td>4.</td><td>$p$</td><td>assumption (deduction method)</td></tr><tr><td>5.</td><td>$q \vee r$</td><td>Modus Ponens 1, 4</td></tr><tr><td>6.</td><td>$s \vee t$</td><td>Constructive dilemma 2, 3, 5</td></tr><tr><td>7.</td><td>$p \to (s \vee t)$</td><td>Deduction method 4–6</td></tr></table>
+<p><strong>(8)</strong></p>
+<table class="steps"><tr><td>1–3.</td><td>premises</td><td></td></tr><tr><td>4.</td><td>$s$</td><td>assumption (deduction method)</td></tr><tr><td>5.</td><td>$\sim(\sim s)$</td><td>Double negation 4</td></tr><tr><td>6.</td><td>$p$</td><td>Elimination 2, 5</td></tr><tr><td>7.</td><td>$q \to r$</td><td>Modus Ponens 1, 6</td></tr><tr><td>8.</td><td>$r$</td><td>Modus Ponens 3, 7</td></tr><tr><td>9.</td><td>$s \to r$</td><td>Deduction method 4–8</td></tr></table>
+</div></details>
+</div>
+
+<h3>Problem Set 3: predicates and negations</h3>
+<div class="problem" id="ps3-1">
+<div class="ptitle"><strong>PS3 #1: True or false?</strong><span class="src">Problem Set 3</span></div>
+<div class="stmt">Domain $\mathbb R$. (a) $|x| = 1 \Leftrightarrow x = 1 \vee x = -1$ (b) $x^2 - 5x + 6 = 0 \Rightarrow x &gt; 0$ (c) $x^2 - 5x + 6 = 0 \Leftrightarrow x &gt; 0$ (d) $x &gt; 0 \wedge y &gt; 0 \Rightarrow xy &gt; 0$ (e) $x &gt; 0 \wedge y &gt; 0 \Leftrightarrow xy &gt; 0$ (f) $x &lt; y \wedge w &lt; z \Rightarrow xw &lt; yz$</div>
+<details><summary>Show solution</summary><div class="sol">
+<p>(a) <strong>True</strong>: the truth sets are both $\{1, -1\}$.<br>
+(b) <strong>True</strong>: the truth set is $\{2, 3\}$, and both are positive.<br>
+(c) <strong>False</strong>: $x = 1$ makes $x &gt; 0$ true, but $1 - 5 + 6 = 2 \ne 0$.<br>
+(d) <strong>True</strong>: a product of positives is positive.<br>
+(e) <strong>False</strong>: $x = y = -1$ gives $xy = 1 &gt; 0$, but $x \not&gt; 0$.<br>
+(f) <strong>False</strong>: $x = -2, y = -1, w = -2, z = -1$. Then $x &lt; y$ and $w &lt; z$, but $xw = 4 \not&lt; 1 = yz$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps3-2">
+<div class="ptitle"><strong>PS3 #2: Negations without "not"</strong><span class="src">Problem Set 3</span></div>
+<div class="stmt">Deny: (a) $(\forall n \in \mathbb Z)(\exists m \in \mathbb Z)[m + n = 1]$ (b) $(\exists x \in \mathbb R)(\forall \epsilon &gt; 0)[-\epsilon &lt; x &lt; \epsilon]$ (c) $(\forall \epsilon &gt; 0)(\exists N &gt; 0)(\forall n)[n &gt; N \to |a_n - L| &lt; \epsilon]$ (d) $(\exists! x \in \mathbb R)[x^2 = x]$ (e) There exists a unique real $x$ such that for all real $y$, $x + y = y$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p>(a) $(\exists n \in \mathbb Z)(\forall m \in \mathbb Z)[m + n \ne 1]$.</p>
+<p>(b) $(\forall x \in \mathbb R)(\exists \epsilon &gt; 0)[x \le -\epsilon \ \vee\ x \ge \epsilon]$.</p>
+<p>(c) $(\exists \epsilon &gt; 0)(\forall N &gt; 0)(\exists n)[n &gt; N \wedge |a_n - L| \ge \epsilon]$.</p>
+<p>(d) $(\forall x \in \mathbb R)[x^2 \ne x] \ \vee\ (\exists x, y \in \mathbb R)[x \ne y \wedge x^2 = x \wedge y^2 = y]$. (The second disjunct is the true one: $0$ and $1$.)</p>
+<p>(e) Either for every real $x$ there is a real $y$ with $x + y \ne y$, or there are two different reals $x_1 \ne x_2$ such that $x_1 + y = y$ and $x_2 + y = y$ for all real $y$.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="ps">
+<h2>Problem Sets 4–9</h2>
+<p class="lede">Proof methods, number theory, and induction, fully worked.</p>
+
+<div class="problem" id="ps4-1">
+<div class="ptitle"><strong>PS4 #1–2: Prove the ∃, disprove the ∀</strong><span class="src">Problem Set 4</span></div>
+<div class="stmt">$q$: $\sqrt{a + b} = \sqrt a + \sqrt b$ for nonnegative integers $a, b$. $p$: $\frac{a}{b + c} = \frac ab + \frac ac$ for integers $a, b, c$. Prove the "there exist" versions and disprove the "for all" versions.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>Symbolic:</strong> $(\exists a, b \in \mathbb Z^{\ge 0})[\sqrt{a+b} = \sqrt a + \sqrt b]$ and $(\exists a, b, c \in \mathbb Z)[\frac{a}{b+c} = \frac ab + \frac ac]$ (with $b, c, b + c \ne 0$). The "for all" versions replace $\exists$ with $\forall$.</p>
+<p><strong>∃ proofs:</strong> $a = 0, b = 1$: $\sqrt1 = 1 = 0 + 1$. ✓ $\quad a = 0, b = c = 1$: $\tfrac02 = 0 = 0 + 0$. ✓</p>
+<p><strong>∀ disproofs:</strong> $a = b = 1$: $\sqrt2 \ne 2$. $\quad a = b = c = 1$: $\tfrac12 \ne 2$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps4-3">
+<div class="ptitle"><strong>PS4 #3–4: Exhaustion</strong><span class="src">Problem Set 4</span></div>
+<div class="stmt">(3) For $2 \le n \le 4$, $n^2 \ge 2^n$. (4) No positive perfect cube less than 1000 is a sum of cubes of two positive integers.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(3)</strong> $n = 2$: $4 \ge 4$; $n = 3$: $9 \ge 8$; $n = 4$: $16 \ge 16$. All true. ∎</p>
+<p><strong>(4)</strong> Symbolic: $(\forall n \in \mathbb Z^+)\big[(n &lt; 1000 \wedge (\exists k \in \mathbb Z)\, n = k^3) \to (\forall a, b \in \mathbb Z^+)\, n \ne a^3 + b^3\big]$.<br>
+The positive cubes below 1000 are $1, 8, 27, 64, 125, 216, 343, 512, 729$. If $k^3 = a^3 + b^3$ with $a, b \ge 1$, then $a, b &lt; k$. For each cube, subtract every smaller positive cube and check whether the difference is a cube:</p>
+<div class="table-wrap"><table class="left">
+<tr><th>$k^3$</th><th>$k^3 - a^3$ for $a = 1, \dots, k-1$</th></tr>
+<tr><td>1</td><td>(no $a$)</td></tr>
+<tr><td>8</td><td>7</td></tr>
+<tr><td>27</td><td>26, 19</td></tr>
+<tr><td>64</td><td>63, 56, 37</td></tr>
+<tr><td>125</td><td>124, 117, 98, 61</td></tr>
+<tr><td>216</td><td>215, 208, 189, 152, 91</td></tr>
+<tr><td>343</td><td>342, 335, 316, 279, 218, 127</td></tr>
+<tr><td>512</td><td>511, 504, 485, 448, 387, 296, 169</td></tr>
+<tr><td>729</td><td>728, 721, 702, 665, 604, 513, 386, 217</td></tr>
+</table></div>
+<p>None of these differences is in the list of cubes, so no case works. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps5">
+<div class="ptitle"><strong>PS5: Parity and divisibility</strong><span class="src">Problem Set 5</span></div>
+<div class="stmt">(1a) odd + even is odd. (1b) odd · odd is odd. (1c) $m, n$ even ⇒ $4 \mid mn$. (2) $a \mid b$ and $a \mid c$ ⇒ $a \mid (b + c)$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p>(1a) $m = 2k + 1$, $n = 2j$: $m + n = 2(k + j) + 1$, odd.</p>
+<p>(1b) $m = 2k + 1$, $n = 2j + 1$: $mn = 4kj + 2k + 2j + 1 = 2(2kj + k + j) + 1$, odd.</p>
+<p>(1c) $m = 2k$, $n = 2j$: $mn = 4(kj)$, so $4 \mid mn$.</p>
+<p>(2) $b = ak$, $c = aj$: $b + c = a(k + j)$, so $a \mid (b + c)$. In each case the bracketed expression is an integer by closure.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps6-1">
+<div class="ptitle"><strong>PS6 #1: Contrapositive vs. direct</strong><span class="src">Problem Set 6</span></div>
+<div class="stmt">If $3n - 11$ is even, then $n$ is odd. (a) Prove by contrapositive. (b) Prove directly.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>(a)</strong> Contrapositive: if $n$ is even, then $3n - 11$ is odd. Let $n = 2k$. Then $3n - 11 = 6k - 11 = 2(3k - 6) + 1$, which is odd. ∎</p>
+<p class="proof"><strong>(b)</strong> Suppose $3n - 11 = 2k$. Then $n = 3n - 2n = 2k + 11 - 2n = 2(k - n + 5) + 1$, which is odd. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps6-2">
+<div class="ptitle"><strong>PS6 #2–3: Biconditionals</strong><span class="src">Problem Set 6</span></div>
+<div class="stmt">(2) $n \mid m \iff n \mid -m$. (3) $n$ is odd $\iff 5n + 2$ is odd.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(2)</strong> (⇒) $m = nk \Rightarrow -m = n(-k)$. (⇐) $-m = nk \Rightarrow m = n(-k)$. Here $-k$ is an integer.</p>
+<p><strong>(3)</strong> (⇒) $n = 2k + 1 \Rightarrow 5n + 2 = 10k + 7 = 2(5k + 3) + 1$, odd.<br>
+(⇐) By contrapositive: if $n = 2k$ is even, then $5n + 2 = 2(5k + 1)$ is even.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps6-4">
+<div class="ptitle"><strong>PS6 #4: The following are equivalent</strong><span class="src">Problem Set 6</span></div>
+<div class="stmt">(a) $10 \mid n$; (b) $2 \mid n$ and $5 \mid n$; (c) $n$ is even and $5 \mid n$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">(a)⇒(b): $n = 10k = 2(5k) = 5(2k)$.<br>
+(b)⇒(c): $2 \mid n$ means $n = 2k$, which is the definition of even.<br>
+(c)⇒(a): $n = 2k$ and $n = 5j$. Then $5j = 2k$ is even. If $j$ were odd, $5j$ would be odd·odd = odd, a contradiction. So $j = 2t$ and $n = 10t$.<br>
+Since (a)⇒(b)⇒(c)⇒(a), all three are equivalent. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps7-1">
+<div class="ptitle"><strong>PS7 #1: Quotient and remainder</strong><span class="src">Problem Set 7</span></div>
+<div class="stmt">Find $q, r$: (a) $517 \div 83$ (b) $-612 \div 74$ (c) $945 \div 15$ (d) $0 \div 17$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p>(a) $517 = 83 \cdot 6 + 19$: $q = 6$, $r = 19$.<br>
+(b) $-612 = 74 \cdot (-9) + 54$: $q = -9$, $r = 54$. (The remainder must satisfy $0 \le r &lt; 74$.)<br>
+(c) $945 = 15 \cdot 63 + 0$: $q = 63$, $r = 0$.<br>
+(d) $0 = 17 \cdot 0 + 0$: $q = 0$, $r = 0$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps7-2">
+<div class="ptitle"><strong>PS7 #2–3: Digits of repeating decimals</strong><span class="src">Problem Set 7</span></div>
+<div class="stmt">(2) 51st digit of $0.\overline{285714}$. (3) 73rd digit of $0.123672167216721\ldots$</div>
+<details><summary>Show solution</summary><div class="sol">
+<p><strong>(2)</strong> The block $285714$ has length 6 and starts at digit 1. $51 = 6 \cdot 8 + 3$, so digit 51 is the 3rd digit of the block: <strong>5</strong>.</p>
+<p><strong>(3)</strong> Digits: $1, 2, 3, \underline{6, 7, 2, 1}, 6, 7, 2, 1, \ldots$ After the first three digits, the block $6721$ (length 4) repeats starting at digit 4. Digit $n \ge 4$ is block position $(n - 4) \bmod 4$. For $n = 73$: $69 = 4 \cdot 17 + 1$, so it's position 1 (counting from 0), which is <strong>7</strong>. Check: digits 5, 9, 13 are all 7.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps7-4">
+<div class="ptitle"><strong>PS7 #4: Closure of $\mathbb Q$</strong><span class="src">Problem Set 7</span></div>
+<div class="stmt">Prove or disprove: (a) product, (b) quotient, (d) difference of two rationals is rational.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p>(a) $(\forall r, s \in \mathbb Q)[rs \in \mathbb Q]$: <strong>true</strong>. $\frac ab \cdot \frac cd = \frac{ac}{bd}$ with $bd \ne 0$.</p>
+<p>(b) $(\forall r, s \in \mathbb Q)[r/s \in \mathbb Q]$: <strong>false</strong>. $r = 1$, $s = 0$ makes $1/0$ undefined. (It's true whenever $s \ne 0$.)</p>
+<p>(d) $(\forall r, s \in \mathbb Q)[r - s \in \mathbb Q]$: <strong>true</strong>. $\frac ab - \frac cd = \frac{ad - bc}{bd}$, $bd \ne 0$.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps8-1">
+<div class="ptitle"><strong>PS8 #1 and PS9 #1: Congruence arithmetic</strong><span class="src">Problem Sets 8–9</span></div>
+<div class="stmt">If $a \equiv b$ and $c \equiv d \pmod m$, then $a + c \equiv b + d$ and $ac \equiv bd \pmod m$. (PS8 is the special case $c = d$.)</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Let $a - b = mk$ and $c - d = mj$.<br>
+Sum: $(a + c) - (b + d) = (a - b) + (c - d) = m(k + j)$.<br>
+Product: $ac - bd = ac - bc + bc - bd = c(a - b) + b(c - d) = m(ck + bj)$.<br>
+Both coefficients are integers, so the congruences hold. ∎</p>
+<p class="why">The "add and subtract $bc$" trick is the key step in the product version.</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps8-2">
+<div class="ptitle"><strong>PS8 #2: Irrationality</strong><span class="src">Problem Set 8</span></div>
+<div class="stmt">(a) $7\sqrt2 + 5$ is irrational. (b) $\sqrt{18}$ is irrational.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>(a)</strong> Suppose $7\sqrt2 + 5 = \frac ab$ with $a, b \in \mathbb Z$, $b \ne 0$. Then $\sqrt2 = \frac{a - 5b}{7b}$, a ratio of integers with $7b \ne 0$, so $\sqrt2$ would be rational. That contradicts the irrationality of $\sqrt2$. ∎</p>
+<p class="proof"><strong>(b)</strong> $\sqrt{18} = 3\sqrt2$. If $3\sqrt2 = \frac ab$, then $\sqrt2 = \frac{a}{3b}$ would be rational, a contradiction. ∎</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps8-3">
+<div class="ptitle"><strong>PS8 #3: Induction</strong><span class="src">Problem Set 8</span></div>
+<div class="stmt">(a) $\sum_{i=1}^n i^3 = \left[\frac{n(n+1)}{2}\right]^2$ for $n \ge 1$. (b) $3 \mid (5^n - 2^n)$ for $n \ge 0$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>(a)</strong> Basis: $1 = (1)^2$. IH: $\sum_{i=1}^k i^3 = \frac{k^2(k+1)^2}{4}$. Step:
+$$\sum_{i=1}^{k+1} i^3 = \frac{k^2(k+1)^2}{4} + (k+1)^3 = \frac{(k+1)^2\,[k^2 + 4k + 4]}{4} = \left[\frac{(k+1)(k+2)}{2}\right]^2. \quad\blacksquare$$</p>
+<p class="proof"><strong>(b)</strong> Basis: $5^0 - 2^0 = 0 = 3 \cdot 0$. IH: $5^k - 2^k = 3m$. Step:
+$$5^{k+1} - 2^{k+1} = 5\cdot5^k - 2\cdot2^k = 5(5^k - 2^k) + 3\cdot2^k = 3(5m + 2^k). \quad\blacksquare$$</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps9-3">
+<div class="ptitle"><strong>PS9 #3: Induction with factorials and products</strong><span class="src">Problem Set 9</span></div>
+<div class="stmt">(a) $\sum_{i=1}^{n}\frac{i}{(i+1)!} = 1 - \frac{1}{(n+1)!}$. (b) $\prod_{i=1}^{n}\left(1 + \frac3i\right) = \frac{(n+1)(n+2)(n+3)}{6}$. Both for $n \ge 1$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof"><strong>(a)</strong> Basis: $\frac12 = 1 - \frac12$. ✓ Step: using the IH,
+$$1 - \frac{1}{(k+1)!} + \frac{k+1}{(k+2)!} = 1 - \frac{k+2}{(k+2)!} + \frac{k+1}{(k+2)!} = 1 - \frac{1}{(k+2)!}. \quad\blacksquare$$
+(Key move: $\frac{1}{(k+1)!} = \frac{k+2}{(k+2)!}$.)</p>
+<p class="proof"><strong>(b)</strong> Basis: $1 + 3 = 4 = \frac{2\cdot3\cdot4}{6}$. ✓ Step:
+$$\frac{(k+1)(k+2)(k+3)}{6}\cdot\frac{k+4}{k+1} = \frac{(k+2)(k+3)(k+4)}{6}. \quad\blacksquare$$</p>
+</div></details>
+</div>
+
+<div class="problem" id="ps9-4">
+<div class="ptitle"><strong>PS9 #4: Strong induction</strong><span class="src">Problem Set 9</span></div>
+<div class="stmt">$f_0 = 5$, $f_1 = 16$, $f_n = 7f_{n-1} - 10f_{n-2}$. Prove $f_n = 3\cdot2^n + 2\cdot5^n$.</div>
+<details><summary>Show solution</summary><div class="sol">
+<p class="proof">Basis: $3 + 2 = 5$ ✓, $6 + 10 = 16$ ✓. IH: true for all $0 \le i \le k$, $k \ge 1$. Step:
+$$f_{k+1} = 7(3\cdot2^k + 2\cdot5^k) - 10(3\cdot2^{k-1} + 2\cdot5^{k-1}) = 21\cdot2^k - 15\cdot2^k + 14\cdot5^k - 4\cdot5^k = 3\cdot2^{k+1} + 2\cdot5^{k+1}. \quad\blacksquare$$</p>
+</div></details>
+</div>
+
+<p class="why" style="color:var(--muted)">PS9 #2 assigns Epp §1.2 exercises 1, 2, 7, 9. Those come from the textbook rather than the handout, so they aren't reproduced here. They're basic set-notation drills, and the <a href="#sets">Sets</a> section covers the same ideas.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="templates">
+<h2>Proof template sheet</h2>
+<p class="lede">Read this the morning of the exam.</p>
+<div class="table-wrap">
+<table class="left">
+<tr><th>To prove…</th><th>Write…</th></tr>
+<tr><td>$A \subseteq B$</td><td>"Let $x \in A$. … Thus $x \in B$."</td></tr>
+<tr><td>$A \not\subseteq B$</td><td>"Consider $x = \_\_$. Then $x \in A$ since … but $x \notin B$ since …"</td></tr>
+<tr><td>$A = B$</td><td>Prove $\subseteq$ both ways, or a chain of $\iff$.</td></tr>
+<tr><td>$S = \emptyset$</td><td>"Suppose $x \in S$. … Contradiction."</td></tr>
+<tr><td>Statement about $A \times B$</td><td>"Let $(x, y) \in \ldots$"</td></tr>
+<tr><td>Statement about $\mathscr P(A)$</td><td>"Let $X \in \mathscr P(\ldots)$, i.e., $X \subseteq \ldots$"</td></tr>
+<tr><td>$f$ injective</td><td>"Suppose $f(a) = f(b)$. … So $a = b$."</td></tr>
+<tr><td>$f$ surjective</td><td>"Let $y \in B$. Let $x = \_\_$ [show $x \in A$]. Then $f(x) = \cdots = y$."</td></tr>
+<tr><td>$f^{-1}$</td><td>Your $x$ in terms of $y$, with domain $B$ and codomain $A$.</td></tr>
+<tr><td>$\exists x\, P(x)$</td><td>Give one $x$ and check it.</td></tr>
+<tr><td>$\forall x\, P(x)$ is false</td><td>Give one counterexample and check it.</td></tr>
+<tr><td>$\exists! x\, P(x)$</td><td>Existence, then "suppose $P(a)$ and $P(b)$; then $a = b$."</td></tr>
+<tr><td>$P \to Q$</td><td>Direct, contrapositive ($\sim Q \to \sim P$), or contradiction ($P \wedge \sim Q \Rightarrow \bot$).</td></tr>
+<tr><td>$P \leftrightarrow Q$</td><td>(⇒) and (⇐) separately.</td></tr>
+<tr><td>"Every $n$ is of the form…"</td><td>Quotient–Remainder Theorem, then cases on $r$.</td></tr>
+<tr><td>$\forall n \ge n_0$</td><td>Basis, IH ("let $k \ge n_0$ and suppose…"), step using the IH, conclusion.</td></tr>
+<tr><td>Recurrence with $j$ previous terms</td><td>Strong induction with $j$ base cases; IH for all $i \le k$.</td></tr>
+<tr><td>Argument valid</td><td>Numbered formal proof citing rules and line numbers.</td></tr>
+<tr><td>Argument invalid</td><td>One T/F assignment: premises T, conclusion F.</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ===================================================== -->
+<section id="mistakes">
+<h2>Mistakes that cost points</h2>
+<ol>
+<li><strong>Proving with an example.</strong> Checking $n = 1, 2, 3$ doesn't prove a "for all" statement, unless the domain really is just those values (exhaustion).</li>
+<li><strong>Reusing a variable.</strong> $m = 2k + 1$, $n = 2k + 1$ secretly forces $m = n$. Use different letters.</li>
+<li><strong>Not saying why something is an integer.</strong> "$k(a + b)$ is an integer because integers are closed under addition and multiplication."</li>
+<li><strong>Negating "$p \to q$" as a conditional.</strong> $\sim(p \to q)$ is $p \wedge \sim q$.</li>
+<li><strong>Starting the IH with "assume it holds for all $n$."</strong> That assumes what you're proving. Say "for some arbitrary $k \ge n_0$" (or "for all $i$ with $n_0 \le i \le k$" for strong induction).</li>
+<li><strong>Missing base cases</strong> for a 2- or 3-term recurrence.</li>
+<li><strong>Element chasing with the wrong kind of element:</strong> use $(x, y)$ for products and $X$ (a set) for power sets.</li>
+<li><strong>Skipping domain checks</strong> on $f(x) = \frac{ax + b}{x - c}$: that $f(x)$ avoids the excluded output, and that your preimage avoids the excluded input.</li>
+<li><strong>Negative remainders.</strong> Always $0 \le r &lt; d$.</li>
+<li><strong>Only-symbols proofs.</strong> The rubric rewards complete sentences. Connect steps with "so," "since," "therefore," "by definition of …"</li>
+<li><strong>"Prove or disprove" without deciding first.</strong> Test small cases before you start writing.</li>
+<li><strong>Circular reasoning in set proofs:</strong> starting from $x \in B$ when you're supposed to prove $x \in B$.</li>
+</ol>
+</section>
+
+<!-- ===================================================== -->
+<section id="tt">
+<h2>Truth table checker</h2>
+<p class="lede">Check your PS1-style tables, or test whether two statement forms are equivalent.</p>
+<div class="tool no-math">
+  <label for="tt-a">Statement form. Use letters p, q, r…, plus ~ (not), ^ (and), v (or), xor, -&gt; (implies), &lt;-&gt; (iff), and parentheses.</label>
+  <input id="tt-a" type="text" value="~(p ^ q) <-> (~p v ~q)" spellcheck="false" autocomplete="off">
+  <label for="tt-b">Optional second form, to test whether the two are equivalent</label>
+  <input id="tt-b" type="text" value="" placeholder="e.g. ~q -> ~p" spellcheck="false" autocomplete="off">
+  <button id="tt-go" type="button">Build table</button>
+  <div class="out" id="tt-out"></div>
+</div>
+<p style="color:var(--muted);font-size:14px;margin-top:40px">Built for personal study from MATH 2534 (Fall 2026) course materials. Course policy prohibits posting class materials or solutions publicly, so keep this repository private.</p>
+</section>
+
+</main>
+</body>
+</html>
